@@ -611,6 +611,77 @@ main{padding-top:var(--s3)}
 .setg{grid-template-columns:1fr}
 .pn{max-height:88vh}
 html,body{overflow-x:hidden}}
+
+/* ===== Refinement pass 3: Home shortcuts, Explore controls, dialogs ===== */
+.qk{display:flex;gap:var(--s2);flex-wrap:wrap;margin:0 0 var(--s4)}
+.qk .chip{padding:var(--s2) var(--s4);font-size:var(--fs-md);border-radius:99px;background:var(--card);border-color:transparent;color:var(--fg)}
+.qk .chip:hover{background:var(--raise)}.qk .chip .i{color:var(--acc)}
+.exbar{position:sticky;top:0;z-index:4;display:flex;gap:var(--s3);align-items:center;margin:var(--s2) calc(var(--s5)*-1) 0;padding:var(--s3) var(--s5);background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.exbar .exq{margin:0;flex:1;border-radius:99px;padding-left:var(--s5);background:var(--card)}
+@media(max-width:820px){.exbar{margin:var(--s2) calc(var(--s4)*-1) 0;padding:var(--s3) var(--s4)}}
+.tile{border:1px solid transparent}.tile.on{outline:0;border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))}
+.nores{text-align:center;padding:var(--s7) var(--s4);color:var(--mut);grid-column:1/-1}
+.nores b{display:block;color:var(--fg);font-size:var(--fs-lg);margin-bottom:var(--s2)}
+.pn:focus{outline:0}
+.pn h3{padding-bottom:var(--s3);border-bottom:1px solid var(--line);margin-bottom:var(--s4)}
+
+/* ===== Styled confirm and text prompt (replace the browser pop-ups) ===== */
+#dlg{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:var(--s4)}
+#dlg .bk{position:absolute;inset:0;background:rgba(4,12,8,.6);animation:fadeIn .15s ease}
+html[data-theme=light] #dlg .bk{background:rgba(20,35,27,.38)}
+.dlgp{position:relative;width:min(420px,100%);background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:0 24px 64px var(--sh);padding:var(--s5);animation:popIn .16s ease-out}
+.dlgp h3{font-size:var(--fs-xl);margin:0 0 var(--s2)}.dlgp p{margin:0 0 var(--s4);color:var(--mut);overflow-wrap:anywhere}
+.dlgp input{width:100%;margin:var(--s2) 0 var(--s4)}
+.dlgp .row{justify-content:flex-end;margin-top:var(--s2)}
+button.danger{background:var(--err);border-color:var(--err);color:#fff;font-weight:600}
+button.danger:hover{background:color-mix(in srgb,var(--err) 86%,#000)}
+
+/* ===== Home layout: main column + side column ===== */
+.hgrid{display:block}.hmain,.hside{min-width:0}
+.hmain>.sech:first-child,.hmain>.rw:first-child{margin-top:var(--s4)}
+.hh{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:0 var(--s2) var(--s2)}
+.hh h2{margin:0;font-size:var(--fs-lg)}.hh small{display:inline;margin-left:var(--s2)}
+.hcard{background:var(--card);border-radius:var(--r-xl);padding:var(--s4) var(--s3);margin:var(--s5) 0 0}
+.hpad{padding:var(--s2)}
+.hnum{cursor:pointer}.hnum:hover{background:color-mix(in srgb,var(--raise) 55%,var(--card))}
+.hkp{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3) var(--s4);padding:0 var(--s2)}
+.hkp small{font-size:var(--fs-xs);font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.hkp b{display:block;font-size:var(--fs-xl);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.hk3{grid-column:1/-1}.hk3 b{font-size:var(--fs-lg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hside .song{min-height:52px;padding:var(--s1) var(--s2)}.hside .sm{width:40px;height:40px}
+.hside .mood,.hside .pc,.hside .dur,.hside .fv,.hside .ed{display:none}
+@media(min-width:1280px){.hgrid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:0 var(--s6);align-items:start}.hside{position:sticky;top:var(--s4)}.hside .hcard:first-child{margin-top:var(--s4)}}
+@media(min-width:1280px) and (max-width:1619px){body.rpo .hgrid{display:block}}
+@media(max-width:820px){.hcard{border-radius:var(--r-lg)}}
+/* ===== Now Playing ===== */
+#np .npx{display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
+.npxl{font-size:var(--fs-xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.npxs{width:44px}
+#nArt{transition:transform .5s var(--ease),box-shadow .5s var(--ease);box-shadow:0 28px 70px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}
+body:not(.playing) #nArt{transform:scale(.965)}
+#np .npn h2{font-weight:750}
+#np .npn small{color:var(--mut)}
+#np .npk input{height:24px}
+.npk .tm{margin-top:0}
+#np .ctl{gap:var(--s4)}
+#np .ctl .ic{width:48px;height:48px}
+#np .pp2{width:76px;height:76px;box-shadow:0 10px 30px color-mix(in srgb,var(--acc) 35%,transparent)}
+#np .pp2:hover{transform:scale(1.04)}
+#np .ctl:nth-of-type(2) .ic:not(.pp2){color:var(--fg)}
+#np .ctl.vrow{gap:var(--s3);color:var(--mut)}
+.npq{background:color-mix(in srgb,var(--card) 50%,transparent);border-radius:var(--r-xl);padding:var(--s4) var(--s3)}
+.npq h3{padding:0 var(--s2) var(--s2);position:sticky;top:0;font-size:var(--fs-base);letter-spacing:.02em}
+.npq .song{min-height:48px}
+@media(min-width:1280px){
+#np .npw{max-width:1380px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr) 340px;grid-template-areas:"x x x" "a i q";gap:var(--s5) var(--s7);align-items:center;text-align:left;min-height:calc(100vh - 72px);padding-top:var(--s2)}
+#np .npx{grid-area:x}#np .npm{display:contents}
+#np #nArt{grid-area:a;margin:0;justify-self:end;width:min(100%,540px,calc(100vh - 210px))}
+#np .npi{grid-area:i}
+#np .npq{grid-area:q;margin:0;max-width:none;width:auto;align-self:center;max-height:min(640px,calc(100vh - 200px));overflow:auto}
+#np .ctl{justify-content:flex-start}}
+@media(min-width:960px) and (max-width:1279px){#np .npq{border-radius:var(--r-xl)}}
+@media(max-width:820px){#nArt{width:min(100%,340px,42vh)}#np .npw{gap:var(--s3)}#np .pp2{width:68px;height:68px}#np .ctl{gap:var(--s3)}#np .ctl .ic{width:44px;height:44px}.npq{border-radius:var(--r-lg)}}
+@media(prefers-reduced-motion:reduce){#nArt{transition:none}}
 </style></head><body>
 <aside id="side">
 <div class="brand" data-act="home" title="Home"><img alt="Ocarina of Time" class="lg"></div>
@@ -648,8 +719,8 @@ html,body{overflow-x:hidden}}
 </div>
 <div class="npv"><button class="ic" id="bEdit" data-act="editNow" title="Edit current song (E)"></button><button class="ic" id="bQ2" data-act="queue" title="Now playing panel and queue (Q)"></button><button class="ic" id="bMute" title="Mute (M)"></button><input type="range" id="bVol" min="0" max="1" step=".01" value="1" style="--p:100%"></div>
 </div>
-<section id="np" hidden><div id="npBg"></div><div id="npS"><div class="npw">
-<div class="npx"><button class="ic" id="nClose" title="Close"></button></div>
+<section id="np" hidden role="dialog" aria-label="Now playing"><div id="npBg"></div><div id="npS"><div class="npw">
+<div class="npx"><button class="ic" id="nClose" title="Close"></button><span class="npxl">Now playing</span><span class="npxs" aria-hidden="true"></span></div>
 <div class="npm"><div id="nArt"></div>
 <div class="npi"><div class="npn"><h2 id="nT"></h2><small id="nA"></small></div>
 <div class="npk"><input type="range" id="nSeek" min="0" max="1" step="any" value="0"><div class="tm"><span id="nCur">0:00</span><span id="nDur">0:00</span></div></div>
@@ -844,7 +915,7 @@ function sub(p,cs){const set=new Set(p.songs);if(!set.size)return'';let best=nul
  for(const c of cs){if(c.id=='all'||c.id=='fav')continue;const cset=new Set(c.songs);if([...set].every(x=>cset.has(x))&&(!best||c.songs.length<best.songs.length))best=c}
  return best?best.name:''}
 function ctxIds(c){if(c=='batch')return latestBatch().ids.filter(i=>songs.has(i));if(c.startsWith('kt:')){const l=lists.find(x=>x.id==c.slice(3));return((l&&l.keys)||[]).filter(i=>songs.has(i))}
- if(c=='lib')return(S.libIds||[]).filter(i=>songs.has(i));if(c=='hist')return(S.histIds||[]).filter(i=>songs.has(i));if(c=='top')return(S.topIds||[]).filter(i=>songs.has(i));if(c=='hfav')return(S.favIds||[]).filter(i=>songs.has(i));
+ if(c=='lib')return(S.libIds||[]).filter(i=>songs.has(i));if(c=='top')return(S.topIds||[]).filter(i=>songs.has(i));if(c=='hfav')return(S.favIds||[]).filter(i=>songs.has(i));
  if(c=='all')return memo('ids:all',()=>all().map(s=>s.id).sort(byTitle));if(c=='fav')return memo('ids:fav',()=>all().filter(s=>s.fav).map(s=>s.id).sort(byTitle));if(c=='free'){const cm=collMap();return all().filter(s=>!cm.has(s.id)).map(s=>s.id).sort(byTitle)}
  if(c.startsWith('artist:'))return all().filter(s=>(s.artist||'Unknown artist')==c.slice(7)).map(s=>s.id).sort(byTitle);
  if(c=='search')return S.found||[];const l=getList(c);if(l&&l.type=='series')return serSongs(l).filter(i=>songs.has(i));return l?sortSongs(l.songs.filter(i=>songs.has(i)),getSort(l),l):[]}
@@ -963,23 +1034,23 @@ function vHome(){if(!songs.size&&!lists.length)return EMPTY;
  const cid=cur&&collOf(cur.id),ccl=cid&&lists.find(l=>l.id==cid),paused=!realSrc()||au.paused;
  const sech=(t,act)=>`<div class="sech"><h2>${t}</h2>${act||''}</div>`;
  return greetHtml()
+ +`<div class="qk"><span class="chip" data-act="qkGo" data-k="fav">${ic('heart')} Favourites</span><span class="chip" data-act="qkGo" data-k="lb">${ic('plus')} Latest import</span><span class="chip" data-act="qkGo" data-k="hist">${ic('queue')} History</span><span class="chip" data-act="qkGo" data-k="explore">${ic('globe')} Explore games</span></div>`
  +(need?`<div class="banner" data-act="attn">${ic('alert')} ${need} song${need>1?'s':''} ${need>1?'need':'needs'} info · review ${ic('chevR')}</div>`:'')
  /* 1. Featured */
  +featHtml()
  +(cur&&paused&&Q.length-qi<=1?`<div class="resume"><div class="sm">${art(cu(cur),ttl(cur))}</div><div class="t"><small>Pick up where you left off</small><b>${esc(ttl(cur))}</b><small>${esc(ccl?ccl.name:cur.artist||'')} · ${fm(realSrc()?au.currentTime:resumePos)} of ${fm(cur.dur||0)}</small></div><button class="p" data-act="resume">Resume</button></div>`:'')
- /* 2. Jump back in */
- +jumpHtml(rc)
- /* 3. Most played collections */
- +(mp.length?sech('Most played collections',hasLog?`<div class="chips"><span class="chip${mode=='time'?' on':''}" data-act="hm" data-k="time">Time</span><span class="chip${mode=='plays'?' on':''}" data-act="hm" data-k="plays">Plays</span></div>`:'')+rec(mp.map(x=>card(x.c.id,x.c.name,mode=='time'?fmtT(x.secs)+' listened':pn(x.plays,'play'),lcover(x.c))).join('')):'')
- /* 4. New collections */
- +(ra.length?sech('New collections')+rec(ra.map(c=>card(c.id,c.name,pn(c.songs.length,'song'),lcover(c))).join('')):'')
- +(pls().some(p=>p.pinned)?sech('Pinned playlists')+rec(pls().filter(p=>p.pinned).map(p=>card(p.id,p.name,[splitList(p.moods).slice(0,2).join(' · '),pn(p.songs.length,'song'),fmtT(p.songs.reduce((n,i)=>n+((songs.get(i)||{}).dur||0),0))].filter(Boolean).join(' · '),'','go',plArt(p))).join(''),'rec2'):'')
- /* 5. Top songs and favourites */
- +`<div class="two"><div>${sech('Top songs')}${topIds.map(i=>row(i,'top')).join('')||'<p class="mut">Songs you play will show up here.</p>'}</div><div>${sech('Favourites and top rated')}${favIds.map(i=>row(i,'hfav')).join('')||'<p class="mut">Tap the heart on a song, or rate it 4 stars or more, to see it here.</p>'}</div></div>`
- /* 6. Newly added songs */
- +(lb.ids.length?sech(`Newly added songs <small>${lb.ids.length} song${lb.ids.length>1?'s':''} · ${new Date(lb.at).toLocaleDateString()}</small>`,`<div class="row"><button data-act="plall" data-id="batch">${ic('play')} Play</button>${lb.ids.length>6?`<button data-act="batchAll">See all ${lb.ids.length}</button>`:''}</div>`)+lb.ids.slice(0,6).map(i=>row(i,'batch')).join(''):'')
- +becauseHtml()
- +sech('This month in numbers')+`<div class="kpis" data-act="goStats" style="cursor:pointer"><div class="kpi"><small>Listening time</small><b>${fmtT(mo.secs)}</b></div><div class="kpi"><small>Plays</small><b>${mo.plays}</b></div><div class="kpi"><small>Top collection</small><b style="font-size:var(--fs-lg)">${mcl?esc(mcl.name):'None yet'}</b></div></div>`}
+ /* 2. Main column and side column */
+ +(()=>{const hh=(t,act)=>`<div class="hh"><h2>${t}</h2>${act||''}</div>`,
+  mainC=jumpHtml(rc)
+  +(mp.length?sech('Most played collections',hasLog?`<div class="chips"><span class="chip${mode=='time'?' on':''}" data-act="hm" data-k="time">Time</span><span class="chip${mode=='plays'?' on':''}" data-act="hm" data-k="plays">Plays</span></div>`:'')+rec(mp.map(x=>card(x.c.id,x.c.name,mode=='time'?fmtT(x.secs)+' listened':pn(x.plays,'play'),lcover(x.c))).join('')):'')
+  +(ra.length?sech('New collections')+rec(ra.map(c=>card(c.id,c.name,pn(c.songs.length,'song'),lcover(c))).join('')):'')
+  +(pls().some(p=>p.pinned)?sech('Pinned playlists')+rec(pls().filter(p=>p.pinned).map(p=>card(p.id,p.name,[splitList(p.moods).slice(0,2).join(' · '),pn(p.songs.length,'song'),fmtT(p.songs.reduce((n,i)=>n+((songs.get(i)||{}).dur||0),0))].filter(Boolean).join(' · '),'','go',plArt(p))).join(''),'rec2'):'')
+  +becauseHtml(),
+  sideC=`<section class="hcard hnum" data-act="goStats" tabindex="0" role="link" aria-label="Open statistics">${hh('This month')}<div class="hkp"><div><small>Listening</small><b>${fmtT(mo.secs)}</b></div><div><small>Plays</small><b>${mo.plays}</b></div><div class="hk3"><small>Top collection</small><b>${mcl?esc(mcl.name):'None yet'}</b></div></div></section>`
+  +`<section class="hcard">${hh('Top songs')}${topIds.slice(0,6).map(i=>row(i,'top')).join('')||'<p class="mut hpad">Songs you play will show up here.</p>'}</section>`
+  +`<section class="hcard">${hh('Favourites and top rated')}${favIds.slice(0,6).map(i=>row(i,'hfav')).join('')||'<p class="mut hpad">Tap the heart on a song, or rate it 4 stars or more, to see it here.</p>'}</section>`
+  +(lb.ids.length?`<section class="hcard">${hh(`Newly added <small>${lb.ids.length} song${lb.ids.length>1?'s':''} · ${new Date(lb.at).toLocaleDateString()}</small>`,`<div class="row" style="margin:0"><button data-act="plall" data-id="batch">${ic('play')} Play</button>${lb.ids.length>6?`<button data-act="batchAll">All ${lb.ids.length}</button>`:''}</div>`)}${lb.ids.slice(0,6).map(i=>row(i,'batch')).join('')}</section>`:'');
+  return`<div class="hgrid"><div class="hmain">${mainC}</div><aside class="hside">${sideC}</aside></div>`})()}
 function vLibrary(){const cols=colls(),c=S.sc,fav=S.fav,ctx0=S.lb?'batch':fav?'fav':c||'all';let ids=ctxIds(ctx0);if(S.need)ids=ids.filter(i=>needs(songs.get(i)));
  let h;
  if(S.ga){const m=new Map();for(const i of ids){const a=songs.get(i).artist||'Unknown artist';if(!m.has(a))m.set(a,[]);m.get(a).push(i)}
@@ -992,10 +1063,10 @@ function exBody(){const q=(S.eq||'').toLowerCase(),f=S.bf,v=S.bv;let cs=colls();
  if(q)cs=cs.filter(c=>[c.name,c.console,c.dev,c.comp,c.year,c.genre].join(' ').toLowerCase().includes(q));cs=sorted(cs);
  let ss=lists.filter(x=>x.type=='series');if(q)ss=ss.filter(s=>[s.name,s.dev,s.genre].join(' ').toLowerCase().includes(q));if(f&&v){const cset=new Set(cs.map(c=>c.ser));ss=ss.filter(s=>cset.has(s.id))}
  ss=sorted(ss.map(s=>({...s,songs:serSongs(s)})));
- return(ss.length?`<h2>Series</h2>${rec(`${ss.map(s=>card(s.id,s.name,pn(colls().filter(c=>c.ser==s.id).length,'collection'),'','go',serArt(s))).join('')}`,'rec2')}`:'')+`<h2>Collections <small style="display:inline">${cs.length}</small></h2><div class="grid lg">${cs.map(ccard).join('')||'<p class="mut">Nothing matches yet.</p>'}</div>`}
+ return(ss.length?`<h2>Series</h2>${rec(`${ss.map(s=>card(s.id,s.name,pn(colls().filter(c=>c.ser==s.id).length,'collection'),'','go',serArt(s))).join('')}`,'rec2')}`:'')+`<h2>Collections <small style="display:inline">${cs.length}</small></h2><div class="grid lg">${cs.map(ccard).join('')||'<div class="nores"><b>No collections match</b>Try a different search or clear your filters.<div class="row" style="justify-content:center"><button data-act="exClear">Clear search and filters</button></div></div>'}</div>`}
 function vExplore(){const tiles=[['console','Console','gamepad'],['decade','Decade','calendar'],['developer','Developer','building'],['composer','Composer','note']],f=S.bf,fv=f?[...facetVals(f)].sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true})):[];
  return phead('Explore',`<button data-act="newList" data-k="series">New series</button><button class="p" data-act="newList" data-k="collection">${ic('plus')} New collection</button>`)
- +`<div class="bar" style="margin-top:8px"><input id="exq" class="exq" type="search" placeholder="Search your collections and series" value="${esc(S.eq||'')}" style="flex:1;margin:0">${sortSelHtml()}</div>`
+ +`<div class="exbar"><input id="exq" class="exq" type="search" placeholder="Search your collections and series" value="${esc(S.eq||'')}" aria-label="Search collections and series">${sortSelHtml()}</div>`
  +`<h2>Browse by</h2><div class="tiles">${tiles.map(([k,l,i])=>`<div class="tile${f==k?' on':''}" data-act="bf" data-k="${k}">${ic(i)}<b>${l}</b><small>${facetVals(k).size} to explore</small></div>`).join('')}</div>`
  +(f?`<div class="chips" style="margin-top:12px">${fv.map(([v,cs])=>`<span class="chip${S.bv==v?' on':''}" style="--c:var(--acc)" data-act="bv" data-v="${esc(v)}">${esc(v)} <span style="opacity:.7">${cs.length}</span></span>`).join('')||'<small>Nothing here yet. Add details in a collection\'s settings.</small>'}</div>`:'')
  +`<div id="exGrid">${exBody()}</div>`}
@@ -1044,8 +1115,7 @@ function vStats(){const y=S.sy===undefined?'':S.sy,m=(y===''||S.sm===undefined)?
  +`<h2>${chTitle}</h2><div class="chart${daily?' daily':''}">${bs.map(([n,v,t],i)=>`<div class="col" title="${esc(t||n)}: ${fmtT(v)}"><i style="height:${v/mx*100}%${daily?';opacity:'+(v>0?0.45+0.55*v/mx:0.25).toFixed(2):''}"></i><small>${!daily||i%Math.ceil(bs.length/16)==0?n:''}</small></div>`).join('')||'<p class="mut">No data yet.</p>'}</div>`
  +`<div class="chips" style="margin:18px 0 6px">${tab('series','Series')}${tab('collection','Collections')}${tab('playlist','Playlists')}${tab('song','Songs')}</div>`
  +(ag.map(([id,a],i)=>`<div class="brow${i<3?' top':''}"${k!='song'&&lists.some(x=>x.id==id)?` data-act="go" data-id="${esc(id)}"`:''}><div class="th">${thumbOf(k,id)}</div><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(nameOf(k,id))}</span><div class="tr"><i style="width:${(k=='song'?a.plays:a.secs)/mx2*100}%"></i></div><small>${fmtT(a.secs)} · ${pn(a.plays,'play')}</small></div>`).join('')||'<p class="mut">Nothing in this range yet.</p>')
- +(()=>{const seen=new Set(),hid=[];for(const e of [...LOG].sort((x,y)=>y.t-x.t)){if(!e.song||seen.has(e.song)||!songs.has(e.song))continue;seen.add(e.song);hid.push(e.song);if(hid.length==15)break}S.histIds=hid;
-  return hid.length?`<div class="sech"><h2>Recently played</h2></div>`+hid.map(i=>row(i,'hist')).join(''):''})()
+
  +(statsMeta&&statsMeta.legacy?`<p class="mut" style="margin-top:20px"><small>${statsMeta.legacy} plays were counted before detailed tracking began on ${new Date(statsMeta.start).toLocaleDateString()}. They show in song play counts but not in the time breakdowns.</small></p>`:'')}
 function vSeries(l){const cols=sorted(colls().filter(c=>c.ser==l.id)),ss=serSongs(l).filter(i=>songs.has(i)),set=new Set(ss),cset=new Set(cols.map(c=>c.id)),id=esc(l.id),
   ps=sorted(pls().filter(p=>p.ser==l.id||cset.has(p.col)||p.songs.some(x=>set.has(x))));
@@ -1374,10 +1444,10 @@ async function addTo(l,ids,silent=false){
  return{added:n,moved:0};
 }
 async function mv(l,id,d){const i=l.songs.indexOf(id),j=i+d;if(j<0||j>=l.songs.length)return;[l.songs[i],l.songs[j]]=[l.songs[j],l.songs[i]];l.mod=Date.now();await put('lists',l);render()}
-async function delSong(id){if(!songs.has(id)||!confirm('Delete this song from your library?'))return;const es=await trashSongs([id]);render();toast('Song deleted',()=>undoTrash(es))}
+async function delSong(id){if(!songs.has(id)||!(await askC('Delete this song from your library?')))return;const es=await trashSongs([id]);render();toast('Song deleted',()=>undoTrash(es))}
 const sh=$('#sheet');let pendingPlaylistCreate=null,collectionSeed=[];
-function sheet(h){sh.innerHTML=`<div class="bk"></div><div class="pn">${h}</div>`;sh.hidden=false}
-const closeSheet=()=>{if(pendingPlaylistCreate){const p=pendingPlaylistCreate;pendingPlaylistCreate=null;p.resolve(null)}collectionSeed=[];sh.hidden=true;sh.innerHTML='';delete sh._items};
+let shRet=null;function sheet(h){if(sh.hidden)shRet=document.activeElement;sh.innerHTML=`<div class="bk"></div><div class="pn" role="dialog" aria-modal="true" tabindex="-1">${h}</div>`;sh.hidden=false;const f=sh.querySelector("input:not([type=file]):not([type=checkbox]):not([type=range]),textarea");if(f&&!matchMedia("(pointer:coarse)").matches)f.focus({preventScroll:true});else sh.querySelector(".pn").focus({preventScroll:true})}
+const closeSheet=()=>{if(pendingPlaylistCreate){const p=pendingPlaylistCreate;pendingPlaylistCreate=null;p.resolve(null)}collectionSeed=[];const was=!sh.hidden;sh.hidden=true;sh.innerHTML='';delete sh._items;if(was&&shRet&&document.contains(shRet)&&shRet.focus)try{shRet.focus({preventScroll:true})}catch{}shRet=null};
 function menu(title,items){sheet(`<h3>${esc(title)}</h3>`+items.map((it,i)=>`<button class="mi" data-i="${i}">${esc(it[0])}</button>`).join(''));sh._items=items}
 sh.onclick=e=>{if(e.target.classList.contains('bk'))return closeSheet();const b=e.target.closest('.mi');if(b){const f=sh._items[b.dataset.i][1];closeSheet();f()}};
 function songMenu(id,ctx){const s=songs.get(id),l=lists.find(x=>x.id==ctx);
@@ -1600,7 +1670,7 @@ favf:()=>{S.fav=!S.fav;S.sc=null;S.lb=false;render()},lbf:()=>{S.lb=!S.lb;S.fav=
  bMore:()=>{if(!sel.size)return toast('Select songs first');const src=lists.find(x=>x.id==selCtx&&(x.type=='playlist'||x.type=='collection'));
   const it=[['Favourite all',async()=>{for(const id of sel){const s=songs.get(id);s.fav=1;s.mod=Date.now();await put('songs',s)}endSel();render()}]];
   if(src&&!src.smart)it.push(['Remove from this list',async()=>{src.songs=src.songs.filter(x=>!sel.has(x));src.mod=Date.now();await put('lists',src);endSel();render()}]);
-  it.push(['Delete from library',async()=>{if(!confirm(`Delete ${sel.size} songs from your library?`))return;const es=await trashSongs([...sel]);endSel();render();toast(`${es.length} song${es.length==1?'':'s'} deleted`,()=>undoTrash(es))}]);menu(sel.size+' songs',it)},
+  it.push(['Delete from library',async()=>{if(!(await askC(`Delete ${sel.size} songs from your library?`)))return;const es=await trashSongs([...sel]);endSel();render();toast(`${es.length} song${es.length==1?'':'s'} deleted`,()=>undoTrash(es))}]);menu(sel.size+' songs',it)},
  lNoImg:()=>{const l=lists.find(x=>x.id==ls.id);ls.img='';$('#lP').innerHTML=l.type=='series'?serArt({...l,img:''}):art(lcover({songs:l.songs}),l.name)},
  lBgNo:()=>{ls.bg='';if($('#lBgP'))$('#lBgP').innerHTML=''},
  lSave:async()=>{if(ls.pending)await ls.pending;const l=lists.find(x=>x.id==ls.id),n=$('#lN').value.trim();if(!n)return toast('Enter a name');Object.assign(l,{name:n,desc:$('#lD').value.trim(),img:ls.img,bg:ls.bg||'',mod:Date.now()});if($('#lSub')){l.subtitle=$('#lSub').value.trim();l.moods=$('#lMoods').value.trim();l.settings=$('#lSettings').value.trim();l.energy=$('#lEnergy').value;l.rating=+$('#lRating').value||0;l.notes=$('#lNotes').value.trim();l.pinned=$('#lPinned').checked;l.featured=$('#lFeatured').value||undefined;l.color=$('#lColor').value} else if($('#lRating')){l.rating=+$('#lRating').value||0;l.notes=$('#lNotes').value.trim();l.color=$('#lColor').value}if($('#lCol'))l.col=$('#lCol').value||undefined;if($('#lSer'))l.ser=$('#lSer').value||undefined;
@@ -1608,7 +1678,7 @@ favf:()=>{S.fav=!S.fav;S.sc=null;S.lb=false;render()},lbf:()=>{S.lb=!S.lb;S.fav=
   if($('#dKind'))l.kind=$('#dKind').value;
   if(ls.artBlob){const c=Date.now();ART.set(l.id,{blob:ls.artBlob,cmod:c});await put('art',{id:l.id,blob:ls.artBlob,cmod:c});l.acmod=c}
   else if(ls.artDel&&ART.has(l.id)){ART.delete(l.id);await del('art',l.id);l.acmod=0}applyWE(l);await put('lists',l);closeSheet();render()},
- lDel:async()=>{const l=lists.find(x=>x.id==ls.id);if(!l||!confirm(`Delete "${l.name}"? Songs stay in your library, and you can restore it from Settings, Trash.`))return;
+ lDel:async()=>{const l=lists.find(x=>x.id==ls.id);if(!l||!(await askC(`Delete "${l.name}"? Songs stay in your library, and you can restore it from Settings, Trash.`)))return;
   const e={id:'list:'+l.id,kind:'list',at:Date.now(),rec:l,extra:{}},a=ART.get(l.id);if(a)e.extra.art={blob:a.blob,cmod:a.cmod};
   if(l.type=='series')e.extra.kids=lists.filter(x=>x.type=='collection'&&x.ser==l.id).map(x=>x.id);
   
@@ -1681,7 +1751,7 @@ jump:t=>{closeSheet();playAt(+t.dataset.i)},rate:t=>rate(+t.dataset.n),
  trashOpen:()=>trashSheet(),
  trBack:async t=>{const e=TRASH.find(x=>x.id==t.dataset.id);if(!e)return;await restoreEntry(e);trashSheet();render();toast('Restored')},
  trDel:async t=>{const e=TRASH.find(x=>x.id==t.dataset.id);if(!e)return;await dropEntry(e);trashSheet();render()},
- trEmpty:async()=>{if(!confirm('Permanently delete everything in the trash?'))return;for(const e of[...TRASH])await dropEntry(e);trashSheet();render()},
+ trEmpty:async()=>{if(!(await askC('Permanently delete everything in the trash?')))return;for(const e of[...TRASH])await dropEntry(e);trashSheet();render()},
  nmRun:()=>{if(!NORM.on)return toast('Turn on Normalise volume first');if(IOS)return toast('This device measures the song that is playing. Your PC measures the rest.');toast('Measuring songs in the background');analyseAll().then(normPaint);normPaint()}
 };
 A.goExplore=()=>{S={t:'explore'};render();scrollTo(0,0)};
@@ -1689,7 +1759,7 @@ A.randomSong=()=>{const a=all();if(!a.length)return toast('Add some music first'
 A.randomCollection=()=>{const a=colls().filter(c=>c.songs&&c.songs.length);if(!a.length)return toast('No soundtracks yet');const c=a[Math.floor(Math.random()*a.length)];S={t:'list',id:c.id};render();scrollTo(0,0)};
 A.songPlay=t=>{const s=songs.get(t.dataset.id);if(s)startPlay([s.id],0,1,'all')};
 A.clearExplore=()=>{S.eq='';S.xGenre='';S.xConsole='';S.xDecade='';S.xMood='';render()};
-A.saveExploreView=()=>{const name=prompt('Name this saved view');if(!name||!name.trim())return;const a=savedExploreViews();a.push({name:name.trim().slice(0,48),q:S.eq||'',genre:S.xGenre||'',console:S.xConsole||'',decade:S.xDecade||'',mood:S.xMood||''});saveExploreViews(a);render();toast('Explore view saved')};
+A.saveExploreView=async()=>{const name=await askText('Save this view','Name this saved view');if(!name||!name.trim())return;const a=savedExploreViews();a.push({name:name.trim().slice(0,48),q:S.eq||'',genre:S.xGenre||'',console:S.xConsole||'',decade:S.xDecade||'',mood:S.xMood||''});saveExploreViews(a);render();toast('Explore view saved')};
 A.loadExploreView=t=>{const v=savedExploreViews()[+t.dataset.i];if(!v)return;Object.assign(S,{t:'explore',eq:v.q||'',xGenre:v.genre||'',xConsole:v.console||'',xDecade:v.decade||'',xMood:v.mood||''});render()};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(t&&A[t.dataset.act])A[t.dataset.act](t)});
 $$('.nv[data-page]').forEach(b=>b.onclick=()=>{endSel();S={t:b.dataset.page};hist=[];$('#q').value='';render();scrollTo(0,0)});
@@ -1979,7 +2049,7 @@ function eBodyHtml(l){const fld=(lab,k,extra='')=>`<div><label>${lab}</label><in
  <label>Notes and memories</label><textarea data-ef="notes" rows="7" placeholder="Favourite moments, memories, why this game matters to you...">${esc(ex.notes)}</textarea>
  <div class="row"><button data-act="expClear">Clear everything</button></div>`}
 A.exStar=t=>{const n=+t.dataset.n;ex.dirty=true;ex.rating=ex.rating==n?0:n;$$('#exStars span').forEach(s=>s.classList.toggle('on',+s.dataset.n<=ex.rating))};
-A.expClear=()=>{if(!confirm('Clear everything you have recorded about this game? It is removed when you press Save.'))return;const l=lists.find(x=>x.id==ex.id);ex=blankEx(ex.id);ex.dirty=true;$('#eBody').innerHTML=eBodyHtml(l)};
+A.expClear=async()=>{if(!(await askC('Clear everything you have recorded about this game? It is removed when you press Save.')))return;const l=lists.find(x=>x.id==ex.id);ex=blankEx(ex.id);ex.dirty=true;$('#eBody').innerHTML=eBodyHtml(l)};
 A.worldEdit=t=>listSettings(t.dataset.id,'world');A.expEdit=t=>listSettings(t.dataset.id,'exp');A.relEdit=t=>listSettings(t.dataset.id,'rel');
 A.lTab=t=>{const k=t.dataset.t;$$('#sheet .tab').forEach(b=>{b.classList.toggle('on',b.dataset.t==k);b.setAttribute('aria-selected',b.dataset.t==k)});$$('#sheet .tp').forEach(p=>p.hidden=p.dataset.tp!=k)};
 /* only sections that were actually touched get a new timestamp, so merging between devices stays accurate */
@@ -2133,4 +2203,20 @@ function applyTheme(){const p=themePref(),r=p=='system'?(matchMedia('(prefers-co
 document.addEventListener('change',e=>{if(e.target.id=='thSel'){try{localStorage.setItem('th',e.target.value)}catch{}applyTheme()}});
 matchMedia('(prefers-color-scheme:light)').addEventListener&&matchMedia('(prefers-color-scheme:light)').addEventListener('change',()=>{if(themePref()=='system')applyTheme()});
 applyTheme();
+
+A.qkGo=t=>{const k=t.dataset.k;endSel();hist=[];S=k=='fav'?{t:'library',fav:true}:k=='lb'?{t:'library',lb:true}:{t:k=='hist'?'history':'explore'};$('#q').value='';render();scrollTo(0,0)};
+A.exClear=()=>{S.eq='';S.bf=null;S.bv=null;render()};
+
+/* ===== Styled confirm / prompt dialogs: promise based, on their own layer so any open window underneath keeps its state ===== */
+function dlgAsk(o){return new Promise(res=>{const prev=document.activeElement,el=document.createElement('div');el.id='dlg';
+ el.innerHTML=`<div class="bk"></div><div class="dlgp" role="alertdialog" aria-modal="true" aria-labelledby="dlgT"><h3 id="dlgT">${esc(o.title)}</h3>${o.msg?`<p>${esc(o.msg)}</p>`:''}${o.input?`<input id="dlgI" aria-label="${esc(o.title)}" placeholder="${esc(o.placeholder||'')}" value="${esc(o.value||'')}" autocomplete="off">`:''}<div class="row"><button data-d="0">Cancel</button><button class="${o.danger?'danger':'p'}" data-d="1">${esc(o.ok||'OK')}</button></div></div>`;
+ document.body.appendChild(el);const inp=el.querySelector('#dlgI'),okB=el.querySelector('[data-d="1"]'),noB=el.querySelector('[data-d="0"]');
+ const done=v=>{document.removeEventListener('keydown',key,true);el.remove();if(prev&&prev.focus&&document.contains(prev))try{prev.focus({preventScroll:true})}catch{}res(v)},
+  ok=()=>done(o.input?(inp.value.trim()||null):true),no=()=>done(o.input?null:false);
+ function key(e){if(e.key=='Escape'){e.preventDefault();e.stopImmediatePropagation();no()}else if(e.key=='Enter'&&e.target.tagName!='BUTTON'){e.preventDefault();e.stopImmediatePropagation();ok()}
+  else if(e.key=='Tab'){const f=[...el.querySelectorAll('input,button')];if(!f.length)return;const i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}}
+ document.addEventListener('keydown',key,true);okB.onclick=ok;noB.onclick=no;el.querySelector('.bk').onclick=no;
+ (inp||(o.danger?noB:okB)).focus();if(inp)inp.select()})}
+const askText=(title,msg,placeholder)=>dlgAsk({title,msg,input:1,placeholder,ok:'Save'});
+const askC=msg=>{const w=String(msg).split(' ')[0],clear=w=='Clear';return dlgAsk({title:clear?'Clear everything?':'Delete?',msg,ok:clear?'Clear':'Delete',danger:1})};
 </script></body></html>
