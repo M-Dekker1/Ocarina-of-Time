@@ -706,6 +706,18 @@ select,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=
 .savedviews button{min-height:32px;border-radius:99px;padding:0 var(--s4)}
 @media(min-width:900px){.filterbox{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:820px){.nv{min-height:0}}
+
+/* ===== Explore filters ===== */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.exf{background:var(--card);border-radius:var(--r-xl);padding:var(--s4) var(--s5);display:grid;gap:var(--s4);margin:var(--s3) 0 var(--s5)}
+.exf-s{position:relative;display:block}.exf-s input{width:100%;border-radius:99px;padding-left:var(--s5);background:var(--bg)}
+.exf-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3) var(--s4)}
+.exf-g label{display:flex;flex-direction:column;gap:6px;font-size:var(--fs-sm);font-weight:600;min-width:0}
+.exf-g select,.exf-g input{width:100%;min-width:0;margin:0;background:var(--bg)}
+.exf-f{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;border-top:1px solid var(--line);padding-top:var(--s4)}
+.exf-f .savedviews{margin:0}.exf-f .row{margin:0}
+@media(max-width:900px){.exf-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.exf{padding:var(--s4)}.exf-g{grid-template-columns:1fr}.exf-f{flex-direction:column;align-items:stretch}.exf-f .row{justify-content:flex-end}}
 </style></head><body>
 <aside id="side">
 <div class="brand" data-act="home" title="Home"><img alt="Ocarina of Time" class="lg"></div>
@@ -716,7 +728,6 @@ select,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=
 <button class="nv" data-page="library"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Library</span></button>
 <button class="nv" data-page="playlists"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h12M4 11h12M4 16h6"/><path d="M18 12v6"/><circle cx="16" cy="18" r="2"/></svg><span>Playlists</span></button>
 <button class="nv" data-page="stats"><svg class="i" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Stats</span></button>
-<button class="nv" data-page="history"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>History</span></button>
 <button class="nv nvs" data-act="srch" aria-label="Search" title="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
 </div>
 <div class="sp"></div>
@@ -939,7 +950,7 @@ function sub(p,cs){const set=new Set(p.songs);if(!set.size)return'';let best=nul
  for(const c of cs){if(c.id=='all'||c.id=='fav')continue;const cset=new Set(c.songs);if([...set].every(x=>cset.has(x))&&(!best||c.songs.length<best.songs.length))best=c}
  return best?best.name:''}
 function ctxIds(c){if(c=='batch')return latestBatch().ids.filter(i=>songs.has(i));if(c.startsWith('kt:')){const l=lists.find(x=>x.id==c.slice(3));return((l&&l.keys)||[]).filter(i=>songs.has(i))}
- if(c=='lib')return(S.libIds||[]).filter(i=>songs.has(i));if(c=='top')return(S.topIds||[]).filter(i=>songs.has(i));if(c=='hfav')return(S.favIds||[]).filter(i=>songs.has(i));
+ if(c=='lib')return(S.libIds||[]).filter(i=>songs.has(i));if(c=='history')return(S.recIds||[]).filter(i=>songs.has(i));if(c=='top')return(S.topIds||[]).filter(i=>songs.has(i));if(c=='hfav')return(S.favIds||[]).filter(i=>songs.has(i));
  if(c=='all')return memo('ids:all',()=>all().map(s=>s.id).sort(byTitle));if(c=='fav')return memo('ids:fav',()=>all().filter(s=>s.fav).map(s=>s.id).sort(byTitle));if(c=='free'){const cm=collMap();return all().filter(s=>!cm.has(s.id)).map(s=>s.id).sort(byTitle)}
  if(c.startsWith('artist:'))return all().filter(s=>(s.artist||'Unknown artist')==c.slice(7)).map(s=>s.id).sort(byTitle);
  if(c=='search')return S.found||[];const l=getList(c);if(l&&l.type=='series')return serSongs(l).filter(i=>songs.has(i));return l?sortSongs(l.songs.filter(i=>songs.has(i)),getSort(l),l):[]}
@@ -1058,7 +1069,7 @@ function vHome(){if(!songs.size&&!lists.length)return EMPTY;
  const cid=cur&&collOf(cur.id),ccl=cid&&lists.find(l=>l.id==cid),paused=!realSrc()||au.paused;
  const sech=(t,act)=>`<div class="sech"><h2>${t}</h2>${act||''}</div>`;
  return greetHtml()
- +`<div class="qk"><span class="chip" data-act="qkGo" data-k="fav">${ic('heart')} Favourites</span><span class="chip" data-act="qkGo" data-k="lb">${ic('plus')} Latest import</span><span class="chip" data-act="qkGo" data-k="hist">${ic('queue')} History</span><span class="chip" data-act="qkGo" data-k="explore">${ic('globe')} Explore games</span></div>`
+ +`<div class="qk"><span class="chip" data-act="qkGo" data-k="fav">${ic('heart')} Favourites</span><span class="chip" data-act="qkGo" data-k="lb">${ic('plus')} Latest import</span><span class="chip" data-act="qkGo" data-k="explore">${ic('globe')} Explore games</span></div>`
  +(need?`<div class="banner" data-act="attn">${ic('alert')} ${need} song${need>1?'s':''} ${need>1?'need':'needs'} info · review ${ic('chevR')}</div>`:'')
  /* 1. Featured */
  +featHtml()
@@ -1166,7 +1177,7 @@ let lastKey='',rq=0;
 function a11y(){$$('#main [data-act],#rp .chip[data-act]').forEach(e=>{if(e.tabIndex<0&&!/^(BUTTON|INPUT|SELECT|A)$/.test(e.tagName)){e.tabIndex=0;e.setAttribute('role','button')}})}
 function render(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;doRender()})}
 function doRender(){keyCol=null;MORE.clear();const nk=navKey(),nk2=S.t+':'+(S.id||'')+(S.q?'q':'');if(nk2!=lastKey)KEEP.clear();viewKey=nk2;{const hl=!S.q&&S.t=='list'&&getList(S.id);document.body.classList.toggle('herotop',!!(hl&&(hl.type=='collection'||hl.type=='series')))}$$('.nv').forEach(b=>b.classList.toggle('on',!S.q&&b.dataset.page==nk));
- const html=S.q?vSearch():({home:vHome,explore:vExplore,library:vLibrary,playlists:vPlaylists,stats:vStats,history:vHistory,settings:vSettings,list:vList,artist:vArtist}[S.t]||vHome)();mqClear();if(nk2!=lastKey)$('#main').innerHTML=html;else patchMain(html);if(S.t=='settings'&&!S.q){storageInfo();normPaint()}if(io)$$('#main .more').forEach(el=>io.observe(el));recAll();syncPreview();markNow();a11y();fbUpdate();slLayout();slWatch();if(nk2!=lastKey){lastKey=nk2;const m=$('#main');m.classList.remove('pg');void m.offsetWidth;m.classList.add('pg')}}
+ const html=S.q?vSearch():({home:vHome,explore:vExplore,library:vLibrary,playlists:vPlaylists,stats:vStats,settings:vSettings,list:vList,artist:vArtist}[S.t]||vHome)();mqClear();if(nk2!=lastKey)$('#main').innerHTML=html;else patchMain(html);if(S.t=='settings'&&!S.q){storageInfo();normPaint()}if(io)$$('#main .more').forEach(el=>io.observe(el));recAll();syncPreview();markNow();a11y();fbUpdate();slLayout();slWatch();if(nk2!=lastKey){lastKey=nk2;const m=$('#main');m.classList.remove('pg');void m.offsetWidth;m.classList.add('pg')}}
 /* ---------- stats ---------- */
 let LOG=[],logSeq=0,statsMeta=null;
 const inRange=(e,y,m)=>{const d=new Date(e.t);return(y===''||y==null||d.getFullYear()==y)&&(m===''||m==null||d.getMonth()==m)};
@@ -2163,7 +2174,7 @@ async function mergeRemoteLists(rl){for(const l0 of Object.values(rl||{})){const
 const baseHome=vHome;
 function homeActivity(){
  const ev=[...LOG].filter(e=>e.play||e.secs>20).sort((a,b)=>b.t-a.t),seen=new Set(),recent=[];
- for(const e of ev){if(!songs.has(e.song)||seen.has(e.song))continue;seen.add(e.song);recent.push(e.song);if(recent.length>=6)break}
+ for(const e of ev){if(!songs.has(e.song)||seen.has(e.song))continue;seen.add(e.song);recent.push(e.song);if(recent.length>=6)break}S.recIds=recent;
  const old=all().filter(s=>s.lp&&Date.now()-s.lp>21*864e5).sort((a,b)=>a.lp-b.lp).slice(0,6).map(s=>s.id);
  const unplayed=all().filter(s=>!s.lp).sort((a,b)=>(b.added||0)-(a.added||0)).slice(0,6).map(s=>s.id);
  const rediscover=old.length?old:unplayed;
@@ -2182,25 +2193,18 @@ function exploreResults(){
  let ps=pls().filter(p=>(!q||[p.name,p.desc,p.subtitle,p.moods,p.settings,p.notes].join(' ').toLowerCase().includes(q))&&(!mood||[p.moods,p.settings,p.energy,p.name,p.desc].join(' ').toLowerCase().includes(mood.toLowerCase())));
  const views=savedExploreViews(),anyF=!!(genre||consoleV||decade||mood),ss=lists.filter(x=>x.type=='series'&&(cs.some(c=>c.ser==x.id)||(!anyF&&q&&String(x.name||'').toLowerCase().includes(q))));
  return `<div class="bar"><h2 style="margin:0">Discover soundtracks</h2><span class="mut">${cs.length} soundtracks</span></div>
- <div class="filterbox"><label>Search<input id="exq" type="search" placeholder="Game, series, playlist…" value="${esc(S.eq||'')}"></label>
+ <div class="exf"><label class="exf-s"><span class="vh">Search</span><input id="exq" type="search" placeholder="Search by game, series or playlist" value="${esc(S.eq||'')}"></label>
+ <div class="exf-g">
  <label>Console<select id="xConsole"><option value="">Any console</option>${[...new Set(colls().map(c=>c.console).filter(Boolean))].sort().map(x=>`<option ${consoleV===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>
- <label>Genre / category<select id="xGenre"><option value="">Any genre</option>${[...new Set(colls().map(c=>c.genre).filter(Boolean))].sort().map(x=>`<option ${genre===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>
+ <label>Genre<select id="xGenre"><option value="">Any genre</option>${[...new Set(colls().map(c=>c.genre).filter(Boolean))].sort().map(x=>`<option ${genre===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>
  <label>Decade<select id="xDecade"><option value="">Any year</option>${[...new Set(colls().map(c=>String(c.year||'').slice(0,3)).filter(x=>x.length===3))].sort().map(x=>`<option value="${x}" ${decade===x?'selected':''}>${x}0s</option>`).join('')}</select></label>
- <label>Mood / keyword<input id="xMood" value="${esc(mood)}" placeholder="Nostalgic, peaceful…"></label></div>
- <div class="row"><button class="p" data-act="saveExploreView">Save this view</button><button data-act="clearExplore">Clear filters</button></div>
- <div class="savedviews">${views.map((v,i)=>`<button data-act="loadExploreView" data-i="${i}">${esc(v.name)}</button>`).join('')}</div>
+ <label>Mood or keyword<input id="xMood" value="${esc(mood)}" placeholder="Nostalgic, peaceful…"></label></div>
+ <div class="exf-f"><div class="savedviews">${views.length?views.map((v,i)=>`<button data-act="loadExploreView" data-i="${i}">${esc(v.name)}</button>`).join(''):'<small>No saved views yet</small>'}</div><div class="row"><button data-act="clearExplore">Clear filters</button><button class="p" data-act="saveExploreView">Save this view</button></div></div></div>`+`
  ${ss.length?`<h2>Series <small style="display:inline">${ss.length}</small></h2>${rec(ss.map(x=>card(x.id,x.name,pn(colls().filter(c=>c.ser==x.id).length,'collection'),'','go',serArt(x))).join(''),'rec2')}`:''}
  <h2>Soundtracks <small style="display:inline">${cs.length}</small></h2><div class="grid lg">${cs.map(ccard).join('')||'<div class="nores"><b>No soundtracks match</b>Try a different search or clear your filters.<div class="row" style="justify-content:center"><button data-act="clearExplore">Clear filters</button></div></div>'}</div>
  ${ps.length?`<h2>Playlists <small style="display:inline">${ps.length}</small></h2>${rec(ps.map(p=>card(p.id,p.name,[p.subtitle,pn(p.songs.length,'song')].filter(Boolean).join(' · '),'','go',plArt(p))).join(''),'rec2')}`:''}`;
 }
 vExplore=function(){return phead('Explore',`<button data-act="newList" data-k="series">New series</button><button class="p" data-act="newList" data-k="collection">${ic('plus')} New collection</button>`)+exploreResults()};
-function vHistory(){
- const ev=[...LOG].filter(e=>songs.has(e.song)&&(e.play||e.secs>0)).sort((a,b)=>b.t-a.t),groups=new Map();
- for(const e of ev){const k=new Date(e.t).toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e)}
- const days=[...groups].slice(0,45),total=ev.reduce((n,e)=>n+(e.secs||0),0),plays=ev.filter(e=>e.play).length;
- return phead('Listening history',`<button data-act="goStats">View statistics</button>`)+`<div class="kpis"><div class="kpi"><small>Recorded listening</small><b>${fmtT(total)}</b></div><div class="kpi"><small>Play events</small><b>${plays}</b></div><div class="kpi"><small>Tracks heard</small><b>${new Set(ev.map(e=>e.song)).size}</b></div></div>`
- +(days.length?days.map(([day,es])=>`<div class="historyday">${esc(day)} · ${fmtT(es.reduce((n,e)=>n+(e.secs||0),0))}</div>${es.slice(0,40).map(e=>{const s=songs.get(e.song);return `<div class="historyrow" data-act="play" data-id="${esc(e.song)}" data-ctx="history"><div class="sm">${art(cu(s),ttl(s))}</div><div class="t"><b>${esc(ttl(s))}</b><small>${esc(s.artist||'Unknown artist')}${s.album?' · '+esc(s.album):''}</small></div><small>${new Date(e.t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}<br>${fmtT(e.secs||0)}</small></div>`}).join('')}`).join(''):'<p class="mut">Your listening history will appear here as you play music.</p>');
-}
 const oldDoRender=doRender;
 doRender=function(){oldDoRender();};
 
@@ -2227,7 +2231,7 @@ document.addEventListener('change',e=>{if(e.target.id=='thSel'){try{localStorage
 matchMedia('(prefers-color-scheme:light)').addEventListener&&matchMedia('(prefers-color-scheme:light)').addEventListener('change',()=>{if(themePref()=='system')applyTheme()});
 applyTheme();
 
-A.qkGo=t=>{const k=t.dataset.k;endSel();hist=[];S=k=='fav'?{t:'library',fav:true}:k=='lb'?{t:'library',lb:true}:{t:k=='hist'?'history':'explore'};$('#q').value='';render();scrollTo(0,0)};
+A.qkGo=t=>{const k=t.dataset.k;endSel();hist=[];S=k=='fav'?{t:'library',fav:true}:k=='lb'?{t:'library',lb:true}:{t:'explore'};$('#q').value='';render();scrollTo(0,0)};
 A.exClear=()=>{S.eq='';S.bf=null;S.bv=null;render()};
 
 /* ===== Styled confirm / prompt dialogs: promise based, on their own layer so any open window underneath keeps its state ===== */
