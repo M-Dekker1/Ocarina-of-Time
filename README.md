@@ -65,7 +65,11 @@ Each collection is a game page: a full-width hero, then the music, then optional
 - On the main Playlists page, use **Reorder** to set a separate library-wide custom order, then select **Custom order** in the sorting menu. The Playlists page has its own sorting preference, separate from Explore.
 - These custom orders are stored with the list records and sync between devices.
 
-## 6. Aliases, in-game artists and tempo
+## 6. Soundtrack radio and visualiser
+- **Soundtrack radio:** open the full-screen player, choose Related mix, Same game, Same series or Entire library, then select **Start soundtrack radio**. Radio builds a temporary queue using game/series membership, artist and in-game artist, album, shared tags, and measured BPM (including half/double-time relationships). It keeps extending the queue as you listen and does not create or modify a saved playlist. Use **Stop soundtrack radio** to stop generating new recommendations; already queued tracks remain.
+- **Audio visualiser:** open the full-screen player and select **Show visualiser**. Choose Spectrum, Waveform or Aurora. The visualiser uses the same Web Audio pipeline as volume levelling and only animates while the full-screen player is open. The selected visualiser style and radio mix scope are saved locally on each device.
+
+## 7. Aliases, in-game artists and tempo
 - **Playlist aliases:** in a playlist, open a song's ⋯ menu → **Set alias in this playlist…** (or use Edit info, which shows an alias box when you open it from a playlist). The alias appears under the song's title in that playlist only. It is stored on the playlist, so the same song in another playlist is unaffected.
 - **In-game artist:** Edit info has an **In-game artist** box for the fictional band or performer. It shows in gold after the real artist, is searchable, and can be set on many songs at once with Select → Edit.
 - **BPM:** each song's tempo is measured from the audio in the background (your PC measures the whole library, phones measure the song that is playing) and syncs between devices. Type your own value in Edit info to override it. Free-time or ambient songs are marked as having no steady tempo. See Settings → Tempo (BPM).
