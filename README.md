@@ -1,5 +1,7 @@
 # Ocarina of Time
 
+Ocarina of Time is a browser-based music library and installable Progressive Web App (PWA). The Electron desktop wrapper has been removed; install the app through Chrome, Edge or Safari instead.
+
 ## 1. Put the app online (GitHub Pages)
 1. Upload everything in this folder to your GitHub repository (replace the old files) and commit. This includes the `sounds` folder, which holds the songs the logo plays.
 2. New repository? **Settings → Pages → Deploy from a branch → main → / (root)**.
@@ -22,8 +24,8 @@ Your PC runs a small server that keeps your songs, playlists, tags, ratings, fav
 
 To start the server automatically with Windows: press Win+R, type `shell:startup`, and put a shortcut to `start-server.bat` there. Right-click the shortcut, choose Properties, and set **Run** to **Minimized** so the window stays out of the way.
 
-### On the PC app
-⋯ → **Sync settings**: address `https://localhost:8765` and the token.
+### On the PC browser
+Open `https://localhost:8765`, then use **Settings → Sync**: enter `https://localhost:8765` and the access token. You can install this browser app as a PWA from Chrome or Edge if you prefer an app-like window.
 
 ### On the iPhone (once, on your home Wi-Fi)
 1. In Safari, open the **certificate page** address from the server window (like `http://192.168.1.20:8766`), tap **Download certificate**, and tap **Allow**.
@@ -42,15 +44,30 @@ You can list more than one address, separated by commas (for example the IP and 
 - Deleting a song or playlist on one device deletes it on the others at their next sync. If two devices edit the same thing, the most recent change wins.
 - Treat the token like a password. Anyone on your Wi-Fi who has it could read your library.
 - "Server not reachable": check the server window is running, both devices are on the same Wi-Fi, and your router isn't blocking devices from talking to each other ("client isolation" or "guest network").
-- If sync works on your iPhone but your PC browser blocks it, install the app on the PC from `https://localhost:8765` instead of GitHub Pages.
+- If sync works on your iPhone but your PC browser blocks it, open the app from `https://localhost:8765` on the PC instead of GitHub Pages.
 
 ## 3. Backups
-⋯ → **Export backup** saves your playlists, tags, favourites, ratings and play counts. With sync on, the `ocarina-data` folder on your PC holds a full copy of everything, including the audio.
+**Settings → Backup → Export backup** saves your playlists, favourites, ratings, play counts, artwork and any alternate key art retained during the artwork migration. With sync on, the `ocarina-data` folder on your PC holds a full copy of everything, including the audio.
 
-## 4. Collection pages
+## 4. Collections and series
 Each collection is a game page: a full-width hero, then the music, then optional sections that only appear once you fill them in.
 - **Collection settings** (the gear on a collection) has four tabs: **Details**, **Game world**, **My experience** and **Related games**. Save applies everything you changed. Related-game links save straight away.
+- **Series settings** are available from the gear on a series hero. You can edit the series name, description, details and artwork, or delete the series. Deleting a series leaves its collections in your library and removes their series assignment; the series can be restored from Trash.
+- Collections and series each have one **Collection background artwork** image. During the first launch after this update, the image that was previously displayed as the background is kept. If both the old background artwork and key art existed, the other key-art image is preserved in a migration backup and included in exported backups. Playlist-specific background artwork is unchanged.
+- Background artwork can be repositioned horizontally and vertically and zoomed/cropped in its settings.
 - **My experience** is your own record of the game (status, rating, dates, playtime, notes). It never affects song ratings or listening stats.
 - **Related games** links are two-way: a Sequel on one page shows as a Prequel on the other. A link to a collection in the trash is hidden until you restore it.
 - **Console icons:** Settings → Console icons. An icon is shared by every collection that uses that console.
-- **Syncing:** the game world, my experience and related games each sync separately, so notes written on one device and a rename on another are both kept. If two devices edit the *same* section before syncing, the most recent edit wins.
+- **Syncing:** the game world, my experience and related games each sync separately, so notes written on one device and a rename on another are both kept. If two devices edit the *same* section before syncing, the most recent edit wins. Settings → Sync now shows connection status, last successful sync, file-transfer progress and actionable connection errors.
+
+## 5. Playlist ordering
+- On a collection page, use **Reorder** in the Playlists section to set an order specific to that collection.
+- On the main Playlists page, use **Reorder** to set a separate library-wide custom order, then select **Custom order** in the sorting menu. The Playlists page has its own sorting preference, separate from Explore.
+- These custom orders are stored with the list records and sync between devices.
+
+## 6. Aliases, in-game artists and tempo
+- **Playlist aliases:** in a playlist, open a song's ⋯ menu → **Set alias in this playlist…** (or use Edit info, which shows an alias box when you open it from a playlist). The alias appears under the song's title in that playlist only. It is stored on the playlist, so the same song in another playlist is unaffected.
+- **In-game artist:** Edit info has an **In-game artist** box for the fictional band or performer. It shows in gold after the real artist, is searchable, and can be set on many songs at once with Select → Edit.
+- **BPM:** each song's tempo is measured from the audio in the background (your PC measures the whole library, phones measure the song that is playing) and syncs between devices. Type your own value in Edit info to override it. Free-time or ambient songs are marked as having no steady tempo. See Settings → Tempo (BPM).
+- **Smart playlists** can limit songs to a tempo range, optionally matching half-time and double-time too. Playlists and collections can also be sorted by BPM.
+- No change to `server.py` is needed for any of this.
