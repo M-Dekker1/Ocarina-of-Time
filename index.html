@@ -281,7 +281,7 @@ body.hint #rpTab{animation:tabPulse 1.8s ease-in-out 4}
 .pg{animation:pgIn .34s var(--ease)}
 .fh-in .hi{animation:heroIn .45s var(--ease)}.fh-in .hbgw{animation:fadeIn .5s ease}
 .chart .col i{transform-origin:bottom;animation:grow .6s var(--ease) both}.brow .tr i{transform-origin:left;animation:growX .6s var(--ease) both}
-@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pgIn{from{opacity:0}to{opacity:1}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes sheetUp{from{transform:translateY(28px);opacity:0}to{transform:none;opacity:1}}
 @keyframes popIn{from{opacity:0;transform:scale(.96) translateY(-4px)}to{opacity:1;transform:none}}
@@ -1130,6 +1130,27 @@ html[data-theme=light] .explore-search{background:rgba(255,255,255,.8)}html[data
 .chart-labels span:empty{visibility:hidden}
 .chart-labels.daily{gap:3px}
 .chart-labels.daily span{max-width:none}
+
+
+/* ===== Hero artwork edge fix =====
+   Crop artwork a few pixels beyond its clipping box to prevent rasterisation
+   seams, then blend the final hero edge fully into the application background. */
+.hero .hbg.crop{isolation:isolate}
+.hero .hbg.crop .hbg-img{
+  inset:-3px;
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
+}
+.hero.fh .hov{
+  background:
+    linear-gradient(90deg,rgba(8,26,18,.85),rgba(8,26,18,.3) 68%,transparent),
+    linear-gradient(0deg,var(--bg) 0%,var(--bg) 8%,rgba(8,26,18,.88) 17%,transparent 55%);
+}
+html[data-theme=light] .hero.fh .hov{
+  background:
+    linear-gradient(90deg,rgba(8,26,18,.88),rgba(8,26,18,.4) 68%,rgba(8,26,18,.15)),
+    linear-gradient(0deg,var(--bg) 0%,var(--bg) 8%,rgba(8,26,18,.9) 17%,transparent 55%);
+}
 
 </style></head><body>
 <a class="skip-link" href="#main">Skip to content</a>

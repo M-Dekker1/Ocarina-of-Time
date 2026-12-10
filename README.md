@@ -71,3 +71,10 @@ Each collection is a game page: a full-width hero, then the music, then optional
 - **BPM:** each song's tempo is measured from the audio in the background (your PC measures the whole library, phones measure the song that is playing) and syncs between devices. Type your own value in Edit info to override it. Free-time or ambient songs are marked as having no steady tempo. See Settings → Tempo (BPM).
 - **Smart playlists** can limit songs to a tempo range, optionally matching half-time and double-time too. Playlists and collections can also be sorted by BPM.
 - No change to `server.py` is needed for any of this.
+
+
+## Latest visual refinement
+
+- Prevented one-pixel seams at the lower edge of cropped hero artwork by adding a small internal overscan.
+- Strengthened the final hero fade so artwork blends fully into the application background.
+- Changed the page-entry animation to a fade-only transition to avoid transient compositing lines during navigation.
