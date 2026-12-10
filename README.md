@@ -82,3 +82,7 @@ Each collection is a game page: a full-width hero, then the music, then optional
 - Prevented one-pixel seams at the lower edge of cropped hero artwork by adding a small internal overscan.
 - Strengthened the final hero fade so artwork blends fully into the application background.
 - Changed the page-entry animation to a fade-only transition to avoid transient compositing lines during navigation.
+
+### Latest player visualiser update
+
+The expanded player now shows a single spectrum visualiser directly beneath the volume control. The visualiser is frameless and has no heading or style selector. Each bar uses a solid colour sampled across the current track's cover artwork, interpolated smoothly from left to right, with a subtle darkening overlay towards the bottom. On wider screens, the spectrum aligns with the lower edge of the cover artwork.

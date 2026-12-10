@@ -286,15 +286,9 @@ body.hint #rpTab{animation:tabPulse 1.8s ease-in-out 4}
 .np-tool-select{display:flex;align-items:center;gap:7px;color:var(--mut);font-size:var(--fs-xs)}
 .np-tool-select select{width:auto;max-width:180px;margin:0;padding:6px 28px 6px 9px;font-size:var(--fs-sm)}
 #nRadioStatus{font-size:var(--fs-xs);color:var(--mut);min-width:120px;text-align:left}
-.viz-panel{border:1px solid color-mix(in srgb,var(--acc) 22%,var(--line));border-radius:var(--r-xl);padding:12px 14px;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 7%,var(--card)),color-mix(in srgb,var(--card) 88%,transparent));overflow:hidden}
-.viz-panel[hidden]{display:none}
-.viz-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--mut);font-size:var(--fs-xs);margin-bottom:5px}
-.viz-head strong{font-size:var(--fs-sm);font-weight:650;color:var(--fg)}
-.viz-head label{display:flex;align-items:center;gap:6px}
-.viz-head select{width:auto;margin:0;padding:4px 26px 4px 8px;font-size:var(--fs-xs)}
-#nVizCanvas{display:block;width:100%;height:126px;max-height:22vh;min-height:86px}
-@media(max-width:600px){.np-tools{gap:6px}.np-tools button{font-size:12px;padding:5px 9px}#nRadioStatus{width:100%;text-align:center}.np-tool-select{width:100%;justify-content:center}.np-tool-select select{max-width:220px}#nVizCanvas{height:108px}}
-@media(prefers-reduced-motion:reduce){#nVizCanvas{animation:none!important}}
+/* Frameless spectrum bars sit at the foot of the player controls, level with the cover art. */
+#nVizCanvas{display:block;width:100%;height:112px;min-height:92px;max-height:128px;flex:0 0 112px;margin-top:auto;overflow:visible;pointer-events:none}
+@media(max-width:600px){.np-tools{gap:6px}.np-tools button{font-size:12px;padding:5px 9px}#nRadioStatus{width:100%;text-align:center}.np-tool-select{width:100%;justify-content:center}.np-tool-select select{max-width:220px}#nVizCanvas{height:104px;flex-basis:104px}}
 
 /* ===== Entrance animations ===== */
 .pg{animation:pgIn .34s var(--ease)}
@@ -698,14 +692,14 @@ body:not(.playing) #nArt{transform:scale(.965)}
 .npq h3{padding:0 var(--s2) var(--s2);position:sticky;top:0;font-size:var(--fs-base);letter-spacing:.02em}
 .npq .song{min-height:48px}
 @media(min-width:1280px){
-#np .npw{max-width:1380px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr) 340px;grid-template-areas:"x x x" "a i q";gap:var(--s5) var(--s7);align-items:center;text-align:left;min-height:calc(100vh - 72px);padding-top:var(--s2)}
+#np .npw{max-width:1380px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr) 340px;grid-template-areas:"x x x" "a i q";gap:var(--s5) var(--s7);align-items:center;align-content:center;text-align:left;min-height:calc(100vh - 72px);padding-top:var(--s2)}
 #np .npx{grid-area:x}#np .npm{display:contents}
-#np #nArt{grid-area:a;margin:0;justify-self:end;width:min(100%,540px,calc(100vh - 210px))}
-#np .npi{grid-area:i}
+#np #nArt{grid-area:a;margin:0;justify-self:end;align-self:end;width:min(100%,540px,calc(100vh - 210px))}
+#np .npi{grid-area:i;align-self:stretch;min-height:0;display:flex;flex-direction:column}
 #np .npq{grid-area:q;margin:0;max-width:none;width:auto;align-self:center;max-height:min(640px,calc(100vh - 200px));overflow:auto}
 #np .ctl{justify-content:flex-start}}
-@media(min-width:960px) and (max-width:1279px){#np .npq{border-radius:var(--r-xl)}}
-@media(max-width:820px){#nArt{width:min(100%,340px,42vh)}#np .npw{gap:var(--s3)}#np .pp2{width:68px;height:68px}#np .ctl{gap:var(--s3)}#np .ctl .ic{width:44px;height:44px}.npq{border-radius:var(--r-lg)}}
+@media(min-width:960px) and (max-width:1279px){#np .npm{align-items:stretch}#np #nArt{align-self:end}#np .npi{align-self:stretch;min-height:0}#np .npq{border-radius:var(--r-xl)}}
+@media(max-width:820px){#nArt{width:min(100%,340px,42vh)}#np .npw{gap:var(--s3)}#np .pp2{width:68px;height:68px}#np .ctl{gap:var(--s3)}#np .ctl .ic{width:44px;height:44px}#np .ctl.vrow{display:flex}#np .ctl.vrow input{width:min(62%,240px)}.npq{border-radius:var(--r-lg)}}
 @media(prefers-reduced-motion:reduce){#nArt{transition:none}}
 
 /* ===== Final light-mode touches ===== */
@@ -1217,7 +1211,6 @@ html[data-theme=light] .hero.fh .hov{
   </select>
  </label>
  <button id="nRadio" data-act="radioToggle" aria-pressed="false">Start soundtrack radio</button>
- <button id="nViz" data-act="vizToggle" aria-pressed="false">Show visualiser</button>
  <span id="nRadioStatus" aria-live="polite">Radio is off</span>
 </div>
 <div class="npm"><div id="nArt"></div>
@@ -1226,11 +1219,8 @@ html[data-theme=light] .hero.fh .hov{
 <div class="ctl"><button class="ic" id="nShuf"></button><button class="ic" id="nPrev" aria-label="Previous track"></button><button class="ic pp2" id="nPlay"></button><button class="ic" id="nNext" aria-label="Next track"></button><button class="ic" id="nRep"></button></div>
 <div class="ctl"><button class="ic" id="nFav"></button><span id="stars"></span><button class="ic" id="nEdit" data-act="editNow" title="Edit info" aria-label="Edit current song"></button></div>
 <div class="ctl vrow"><small>Volume</small><input type="range" id="vol" min="0" max="1" step=".01" value="1" style="--p:100%;max-width:240px" aria-label="Volume"></div>
+<canvas id="nVizCanvas" role="img" aria-label="Live spectrum visualiser"></canvas>
 </div></div>
-<section class="viz-panel" id="nVizPanel" hidden aria-label="Audio visualiser">
- <div class="viz-head"><strong>Audio visualiser</strong><label>Style <select id="vizMode" aria-label="Visualiser style"><option value="spectrum">Spectrum</option><option value="waveform">Waveform</option><option value="aurora">Aurora</option></select></label></div>
- <canvas id="nVizCanvas" role="img" aria-label="Live audio visualisation"></canvas>
-</section>
 <div class="npq"><h3>Up next</h3><div id="nQ"></div></div>
 </div></div></section>
 <div id="selbar" hidden><span id="selN">0 selected</span><button data-act="selAll">All</button><button data-act="bEdit">Edit</button><button data-act="bAdd">Add to…</button><button data-act="bMore">More</button><button class="p" data-act="selDone">Done</button></div>
@@ -1732,53 +1722,67 @@ au.crossOrigin='anonymous';   /* required so streamed songs can pass through Web
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)),tick=()=>sleep(0);
 let NORM={on:true,target:-16};try{const v=localStorage.getItem('norm');if(v!==null)NORM.on=v=='1';const t=parseFloat(localStorage.getItem('normT'));if(isFinite(t))NORM.target=t}catch{}
-const VIZ={on:false,mode:'spectrum'};try{const v=localStorage.getItem('vizMode');if(['spectrum','waveform','aurora'].includes(v))VIZ.mode=v}catch{}
+const VIZ={on:true};
 let vizRAF=0;
-const G={ctx:null,gain:null,analyser:null};
+const VIZ_FALLBACK=['#91b4b5','#9eb9a5','#c7b18e','#c89ba0','#9baac4','#b3a0bf'];let vizPalette=VIZ_FALLBACK.slice();
+const G={ctx:null,gain:null,limiter:null,analyser:null};
 function ensureGraph(){
  if(!G.ctx){if(!NORM.on&&!VIZ.on)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
   try{let ctx;try{ctx=new AC({latencyHint:'playback'})}catch{ctx=new AC()}
    const src=ctx.createMediaElementSource(au),gain=ctx.createGain(),lim=ctx.createDynamicsCompressor(),analyser=ctx.createAnalyser();
-   lim.threshold.value=-1;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.003;lim.release.value=.1;
+   lim.threshold.value=NORM.on?-1:0;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.003;lim.release.value=.1;
    analyser.fftSize=2048;analyser.smoothingTimeConstant=.82;
    src.connect(gain);gain.connect(lim);lim.connect(analyser);analyser.connect(ctx.destination);
    ctx.onstatechange=()=>{if(ctx.state!='running'&&!au.paused)ctx.resume().catch(()=>{})};
-   G.ctx=ctx;G.gain=gain;G.analyser=analyser;try{navigator.audioSession.type='playback'}catch{}}
+   G.ctx=ctx;G.gain=gain;G.limiter=lim;G.analyser=analyser;try{navigator.audioSession.type='playback'}catch{}}
   catch(e){console.warn('Audio processing unavailable',e);return}}
  if(G.ctx.state!='running')G.ctx.resume().catch(()=>{})}
 const gainFor=s=>{if(!NORM.on||!s||s.lufs==null)return 1;let g=Math.pow(10,(NORM.target-s.lufs)/20);if(s.pk>0)g=Math.min(g,.97/s.pk);return Math.max(.1,Math.min(g,4))};
 function applyGain(smooth){if(!G.gain)return;const g=gainFor(songs.get(Q[qi])),p=G.gain.gain,t=G.ctx.currentTime;
- try{p.cancelScheduledValues(t);if(smooth)p.setTargetAtTime(g,t,.1);else p.setValueAtTime(g,t)}catch{p.value=g}}
-/* ---------- optional player audio visualiser ---------- */
+ try{p.cancelScheduledValues(t);if(smooth)p.setTargetAtTime(g,t,.1);else p.setValueAtTime(g,t);if(G.limiter)G.limiter.threshold.setTargetAtTime(NORM.on?-1:0,t,.08)}catch{p.value=g}}
+/* ---------- cover-art-coloured spectrum visualiser ---------- */
+function refreshVizPaletteFromArt(){
+ const host=$('#nArt'),img=host&&(host.querySelector('.xf.in img')||host.querySelector('img'));if(!img){vizPalette=VIZ_FALLBACK.slice();return;}
+ const sample=()=>{
+  if(!img.isConnected||!img.naturalWidth||!img.naturalHeight)return;
+  try{
+   const cv=document.createElement('canvas');cv.width=18;cv.height=18;const cx=cv.getContext('2d',{willReadFrequently:true});
+   cx.drawImage(img,0,0,18,18);const px=cx.getImageData(0,0,18,18).data,next=[];
+   for(let x=0;x<12;x++){let r=0,g=0,b=0,n=0;const sx=Math.min(17,Math.round((x+.5)*18/12));
+    for(let y=1;y<17;y++){const k=(y*18+sx)*4,a=px[k+3]/255;if(a<.2)continue;r+=px[k]*a;g+=px[k+1]*a;b+=px[k+2]*a;n+=a}
+    if(!n)continue;r/=n;g/=n;b/=n;
+    // Gently soften unusually dark or saturated samples while retaining the artwork's colour identity.
+    const lift=.10;r=r*(1-lift)+222*lift;g=g*(1-lift)+224*lift;b=b*(1-lift)+220*lift;
+    const mx=Math.max(r,g,b),mn=Math.min(r,g,b),sat=mx?((mx-mn)/mx):0;if(sat>.78){const grey=(r+g+b)/3;r=grey+(r-grey)*.88;g=grey+(g-grey)*.88;b=grey+(b-grey)*.88}
+    next.push('#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join(''));
+   }
+   if(next.length>=6)vizPalette=next;
+  }catch(e){/* Cross-origin cover art falls back to the soft built-in palette. */}
+ };
+ if(img.complete)requestAnimationFrame(sample);else img.addEventListener('load',sample,{once:true});
+}
 function stopVizDraw(){if(vizRAF)cancelAnimationFrame(vizRAF);vizRAF=0}
 function drawVizFrame(){
  const canvas=$('#nVizCanvas'),an=G.analyser;if(!canvas||!an)return;const rect=canvas.getBoundingClientRect();if(rect.width<2||rect.height<2)return;
  const dpr=Math.min(2,window.devicePixelRatio||1),w=rect.width,h=rect.height,pw=Math.round(w*dpr),ph=Math.round(h*dpr);
  if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph}
  const c=canvas.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
- const accent=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#9bc6a7';
- const freq=new Uint8Array(an.frequencyBinCount),time=new Uint8Array(an.fftSize);an.getByteFrequencyData(freq);an.getByteTimeDomainData(time);
- c.lineWidth=2;c.lineCap='round';c.lineJoin='round';c.strokeStyle=accent;c.fillStyle=accent;c.shadowColor=accent;c.shadowBlur=VIZ.mode==='waveform'?8:5;
- if(VIZ.mode==='waveform'){
-  c.beginPath();for(let i=0;i<time.length;i++){const x=i/(time.length-1)*w,y=h/2+(time[i]-128)/128*h*.39;if(i===0)c.moveTo(x,y);else c.lineTo(x,y)}c.stroke();
-  c.globalAlpha=.12;c.fillRect(0,h/2,w,1);c.globalAlpha=1;
- }else if(VIZ.mode==='aurora'){
-  const layers=3;for(let layer=0;layer<layers;layer++){
-   c.beginPath();const base=h*(.64+layer*.075);c.moveTo(0,h);
-   for(let x=0;x<=w;x+=3){const ix=Math.min(freq.length-1,Math.floor(x/Math.max(1,w)*freq.length*.72)),v=freq[ix]/255;const y=base-v*(h*(.42-layer*.055))-Math.sin(x*.018+performance.now()*.00055+layer)*4;c.lineTo(x,y)}
-   c.lineTo(w,h);c.closePath();c.globalAlpha=.15+layer*.075;c.fill();c.globalAlpha=1;
-  }
- }else{
-  const bars=Math.max(16,Math.min(84,Math.floor(w/6))),step=Math.max(1,Math.floor(freq.length/bars)),gap=2,bw=Math.max(1,(w-gap*(bars-1))/bars);
-  for(let i=0;i<bars;i++){let v=0;for(let j=0;j<step;j++)v=Math.max(v,freq[i*step+j]||0);const level=v/255,barH=Math.max(2,level*h*.82),x=i*(bw+gap);c.globalAlpha=.38+.62*level;c.fillRect(x,h-barH,bw,barH)}c.globalAlpha=1;
+ const freq=new Uint8Array(an.frequencyBinCount);an.getByteFrequencyData(freq);
+ const bars=Math.max(24,Math.min(108,Math.floor(w/5))),step=Math.max(1,Math.floor(freq.length/bars)),gap=2,bw=Math.max(1,(w-gap*(bars-1))/bars);
+ for(let i=0;i<bars;i++){
+  let v=0;for(let j=0;j<step;j++)v=Math.max(v,freq[i*step+j]||0);
+  const level=Math.pow(v/255,1.08),barH=Math.max(2,level*h*.88),x=i*(bw+gap),y=h-barH;
+  const p=(bars<=1?0:i/(bars-1))*(vizPalette.length-1),pi=Math.floor(p),mix=p-pi,a=vizPalette[Math.min(pi,vizPalette.length-1)]||'#9eb9a5',b=vizPalette[Math.min(pi+1,vizPalette.length-1)]||a;
+  const ar=parseInt(a.slice(1,3),16),ag=parseInt(a.slice(3,5),16),ab=parseInt(a.slice(5,7),16),br=parseInt(b.slice(1,3),16),bg=parseInt(b.slice(3,5),16),bb=parseInt(b.slice(5,7),16);
+  const colour=`rgb(${Math.round(ar+(br-ar)*mix)},${Math.round(ag+(bg-ag)*mix)},${Math.round(ab+(bb-ab)*mix)})`;
+  c.globalAlpha=.82+.18*level;c.fillStyle=colour;c.fillRect(x,y,bw,barH);
+  // A restrained, shared bottom-up shade keeps each bar a single artwork-derived hue.
+  const shade=c.createLinearGradient(0,y,0,h);shade.addColorStop(0,'rgba(0,0,0,.015)');shade.addColorStop(.55,'rgba(0,0,0,.12)');shade.addColorStop(1,'rgba(0,0,0,.30)');
+  c.globalAlpha=1;c.fillStyle=shade;c.fillRect(x,y,bw,barH);
  }
+ c.globalAlpha=1;
 }
 function startVizDraw(){if(vizRAF||!VIZ.on)return;const frame=()=>{vizRAF=0;const n=$('#np');if(!VIZ.on||n.hidden||!n.classList.contains('in'))return;drawVizFrame();vizRAF=requestAnimationFrame(frame)};vizRAF=requestAnimationFrame(frame)}
-function toggleVisualizer(){
- if(!VIZ.on){VIZ.on=true;ensureGraph();if(!G.analyser){VIZ.on=false;return toast('Audio visualisation is not supported by this browser')}
-  $('#nVizPanel').hidden=false;$('#nViz').classList.add('on');$('#nViz').textContent='Hide visualiser';$('#nViz').setAttribute('aria-pressed','true');startVizDraw();
- }else{VIZ.on=false;stopVizDraw();$('#nVizPanel').hidden=true;$('#nViz').classList.remove('on');$('#nViz').textContent='Show visualiser';$('#nViz').setAttribute('aria-pressed','false')}
-}
 /* K-weighting filters for any sample rate (the BS.1770 pre-filter shelf and the RLB high-pass) */
 function kFilters(fs){const pi=Math.PI;let f0=1681.974450955533,Gd=3.999843853973347,Q=.7071752369554196,K=Math.tan(pi*f0/fs);
  const Vh=Math.pow(10,Gd/20),Vb=Math.pow(Vh,.4996667741545416),a0=1+K/Q+K*K,
@@ -1926,10 +1930,10 @@ if('mediaSession'in navigator){const m=navigator.mediaSession,h=(a,f)=>{try{m.se
  h('play',toggle);h('pause',()=>au.pause());h('previoustrack',prev);h('nexttrack',()=>skipNext());h('seekbackward',null);h('seekforward',null);h('seekto',e=>{if(realSrc()){au.currentTime=e.seekTime;posState()}});
  for(const ev of['loadedmetadata','durationchange','play','pause','seeked','ratechange'])au.addEventListener(ev,()=>{posState();m.playbackState=au.paused?'paused':'playing'});
  au.addEventListener('emptied',()=>{try{m.setPositionState()}catch{}})}
-initIcons();$('#nRadioScope').value=radioScope;$('#vizMode').value=VIZ.mode;
+initIcons();$('#nRadioScope').value=radioScope;
 for(const[a,f]of[['bPlay',toggle],['nPlay',toggle],['bPrev',prev],['nPrev',prev],['bNext',()=>skipNext()],['nNext',()=>skipNext()]])$('#'+a).onclick=f;
 let npT=0,npReturnFocus=null;
-function openNp(){clearTimeout(npT);const n=$('#np');if(n.hidden)npReturnFocus=document.activeElement;n.hidden=false;document.body.classList.add('np-open');paint();if(VIZ.on)$('#nVizPanel').hidden=false;void n.offsetWidth;n.classList.add('in');$('#nClose').focus({preventScroll:true});if(VIZ.on)startVizDraw()}
+function openNp(){clearTimeout(npT);const n=$('#np');if(n.hidden)npReturnFocus=document.activeElement;n.hidden=false;document.body.classList.add('np-open');paint();ensureGraph();void n.offsetWidth;n.classList.add('in');$('#nClose').focus({preventScroll:true});startVizDraw()}
 function closeNp(){const n=$('#np');if(n.hidden)return;stopVizDraw();n.classList.remove('in');clearTimeout(npT);npT=setTimeout(()=>{n.hidden=true;document.body.classList.remove('np-open');if(npReturnFocus&&document.contains(npReturnFocus))try{npReturnFocus.focus({preventScroll:true})}catch{}npReturnFocus=null},matchMedia('(prefers-reduced-motion:reduce)').matches?0:300)}
 $('#nClose').onclick=closeNp;
 document.addEventListener('keydown',e=>{const n=$('#np');if(n.hidden||e.key!=='Tab')return;const f=[...n.querySelectorAll('button:not(:disabled),input:not(:disabled),[tabindex="0"]')].filter(x=>x.getClientRects().length);if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}},true);
@@ -2425,7 +2429,7 @@ function syncPreview(){const l=S.t=='list'&&!S.q?lists.find(x=>x.id==S.id&&x.typ
   if(!playingNow()&&!document.hidden&&sh.hidden)startPreview(l)},600)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPreview()});
 const A={
- radioToggle:()=>toggleRadio(),vizToggle:()=>toggleVisualizer(),
+ radioToggle:()=>toggleRadio(),
  go:t=>{closeNp();endSel();hist.push(S);S={t:'list',id:t.dataset.id};render();requestAnimationFrame(()=>requestAnimationFrame(()=>window.scrollTo({top:0,left:0,behavior:'auto'})))},
  artist:t=>{closeNp();endSel();hist.push(S);S={t:'artist',id:t.dataset.id};render();scrollTo(0,0)},
  back:()=>{endSel();S=hist.pop()||{t:'home'};render()},
@@ -2555,7 +2559,6 @@ $('#dir').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
 $('#imp').onchange=e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value=''};
 document.addEventListener('input',e=>{if(e.target.id=='pkQ')pkRender();else if(e.target.id=='atQ')atRender();else if(e.target.id=='q'){S.q=e.target.value.trim();render()}else if(e.target.dataset&&e.target.dataset.ord!=null){ord.items[+e.target.dataset.ord][e.target.dataset.f]=parseInt(e.target.value)||0}else if(e.target.id=='exq'){S.eq=e.target.value;const g=$('#exResults');if(g)g.innerHTML=exploreMainResults();else render()}else if(e.target.id=='xMood'){S.xMood=e.target.value}else if(['lArtX','lArtY','lArtZoom'].includes(e.target.id)){const x=$('#lArtX'),y=$('#lArtY'),z=$('#lArtZoom');ls.artX=x?+x.value:50;ls.artY=y?+y.value:28;ls.artZoom=z?+z.value:1.04;const im=$('#kaP img');if(im){im.style.objectPosition=ls.artX+'% '+ls.artY+'%';im.style.transform='scale('+ls.artZoom+')'}const xv=$('#artXVal'),yv=$('#artYVal'),zv=$('#artZoomVal');if(xv)xv.textContent=ls.artX+'%';if(yv)yv.textContent=ls.artY+'%';if(zv)zv.textContent=Math.round(ls.artZoom*100)+'%'}});
 document.addEventListener('change',async e=>{const t=e.target;
- if(t.id=='vizMode'){VIZ.mode=t.value;try{localStorage.setItem('vizMode',VIZ.mode)}catch{}if(VIZ.on)drawVizFrame();return}
  if(t.id=='nRadioScope'){radioScope=t.value;try{localStorage.setItem('radioScope',radioScope)}catch{}if(radioActive)restartRadio();return}
  if(t.id=='pvOn'){PV.on=t.checked;try{localStorage.setItem('prev',PV.on?'1':'0')}catch{}if(!PV.on)stopPreview(true);else syncPreview();return}
  if(t.id=='nmOn'){NORM.on=t.checked;try{localStorage.setItem('norm',NORM.on?'1':'0')}catch{}if(NORM.on){ensureGraph();analyseAll()}applyGain(true);return toast(NORM.on?'Volume levelling on':'Volume levelling off (restart the app to remove it completely)')}
@@ -2710,8 +2713,8 @@ Object.assign(ICONS,{
 const mqR=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* art in the bottom bar, side panel and full screen player fades from the old song's picture to the new one */
 function crossArt(el,html){if(!el)return;
- if(!el.firstElementChild||mqR()){clearTimeout(el._xf);el.innerHTML=html;return}
- const n=document.createElement('div');n.className='xf';n.innerHTML=html;el.appendChild(n);void n.offsetWidth;n.classList.add('in');
+ if(!el.firstElementChild||mqR()){clearTimeout(el._xf);el.innerHTML=html;if(el.id==='nArt')refreshVizPaletteFromArt();return}
+ const n=document.createElement('div');n.className='xf';n.innerHTML=html;el.appendChild(n);void n.offsetWidth;n.classList.add('in');if(el.id==='nArt')refreshVizPaletteFromArt();
  clearTimeout(el._xf);el._xf=setTimeout(()=>el.replaceChildren(...n.childNodes),460)}
 function setNpBg(u){const el=$('#npBg');if(!el||el._u===u)return;el._u=u||'';const old=[...el.children];
  if(u){const n=document.createElement('div');n.className='bgl';n.style.backgroundImage=`url("${u}")`;el.appendChild(n);void n.offsetWidth;n.classList.add('in')}
