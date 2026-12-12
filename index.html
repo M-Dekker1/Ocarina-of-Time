@@ -697,12 +697,14 @@ body:not(.playing) #nArt{transform:scale(.965)}
 #np .npx{grid-area:x}#np .npm{display:contents}
 #np #nArt{grid-area:a;margin:0;justify-self:end;width:min(100%,540px,calc(100vh - 210px))}
 /* Stretch only the information column; the spectrum settles at the shared cover-art baseline. */
-#np .npi{grid-area:i;position:relative;align-self:stretch;min-height:0;display:flex;flex-direction:column;justify-content:center}
+#np .npw{position:relative}
+#np .npi{grid-area:i;position:static;align-self:stretch;min-height:0;display:flex;flex-direction:column;justify-content:center}
 #np .npq{grid-area:q;margin:0;max-width:none;width:auto;align-self:center;max-height:min(640px,calc(100vh - 200px));overflow:auto}
 #np .ctl{justify-content:flex-start}
-#np #nVizCanvas{position:absolute;left:0;right:0;bottom:0;margin:0;transform:none}
-body:not(.playing) #np #nVizCanvas{transform:translateY(-9px)}
-body.playing #np #nVizCanvas{transform:translateY(-3px)}}
+/* The queue can make the shared grid row taller than the cover. The spectrum is
+   therefore anchored by script to #nArt's measured lower edge, not the row. */
+#np #nVizCanvas{position:absolute;left:0;top:0;right:auto;bottom:auto;width:100%;margin:0;transform:none}}
+
 @media(min-width:960px) and (max-width:1279px){#np .npi{position:relative;align-self:stretch;min-height:0;display:flex;flex-direction:column;justify-content:center}#np #nVizCanvas{position:absolute;left:0;right:0;bottom:0;margin:0;transform:none}body:not(.playing) #np #nVizCanvas{transform:translateY(-9px)}body.playing #np #nVizCanvas{transform:translateY(-3px)}#np .npq{border-radius:var(--r-xl)}}
 @media(max-width:820px){#nArt{width:min(100%,340px,42vh)}#np .npw{gap:var(--s3)}#np .pp2{width:68px;height:68px}#np .ctl{gap:var(--s3)}#np .ctl .ic{width:44px;height:44px}#np .ctl.vrow{display:flex}#np .ctl.vrow input{width:min(62%,240px)}.npq{border-radius:var(--r-lg)}}
 @media(prefers-reduced-motion:reduce){#nArt{transition:none}}
@@ -1767,8 +1769,23 @@ function refreshVizPaletteFromArt(){
  if(img.complete)requestAnimationFrame(sample);else img.addEventListener('load',sample,{once:true});
 }
 function stopVizDraw(){if(vizRAF)cancelAnimationFrame(vizRAF);vizRAF=0}
+function anchorVizToCover(){
+ const canvas=$('#nVizCanvas');if(!canvas)return;
+ if(!matchMedia('(min-width:1280px)').matches){canvas.style.removeProperty('left');canvas.style.removeProperty('top');canvas.style.removeProperty('width');return}
+ const art=$('#nArt'),info=$('.npi'),shell=$('.npw');if(!art||!info||!shell)return;
+ const a=art.getBoundingClientRect(),i=info.getBoundingClientRect(),s=shell.getBoundingClientRect();
+ if(a.width<2||i.width<2||s.width<2)return;
+ const h=canvas.getBoundingClientRect().height||112;
+ canvas.style.left=`${i.left-s.left}px`;
+ canvas.style.top=`${a.bottom-s.top-h}px`;
+ canvas.style.width=`${i.width}px`;
+}
 function drawVizFrame(){
- const canvas=$('#nVizCanvas'),an=G.analyser;if(!canvas||!an)return;const rect=canvas.getBoundingClientRect();if(rect.width<2||rect.height<2)return;
+ const canvas=$('#nVizCanvas');if(!canvas)return;
+ // Re-measure every frame so queue changes, cover scaling and viewport changes
+ // cannot pull the visualiser down to the queue's bottom edge.
+ anchorVizToCover();
+ const an=G.analyser;if(!an)return;const rect=canvas.getBoundingClientRect();if(rect.width<2||rect.height<2)return;
  const dpr=Math.min(2,window.devicePixelRatio||1),w=rect.width,h=rect.height,pw=Math.round(w*dpr),ph=Math.round(h*dpr);
  if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph}
  const c=canvas.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
