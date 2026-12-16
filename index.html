@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ocarina of Time">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#081A12">
 <style>/* ===== Design tokens ===== */
 :root{
@@ -1172,6 +1173,15 @@ html[data-theme=light] .hero.fh .hov{
     linear-gradient(0deg,var(--bg) 0%,var(--bg) 8%,rgba(8,26,18,.9) 17%,transparent 55%);
 }
 
+
+/* ===== iOS status bar: page draws underneath it (black-translucent) ===== */
+html{background:var(--bg)}
+@media(max-width:820px){
+  /* #top, the floating bars and the heroes already add the safe-area inset themselves */
+  body{padding-top:0}
+  /* keep the strip behind the status bar dark so its white text stays readable in the light theme */
+  html[data-theme=light] body::before{content:'';position:fixed;top:0;left:0;right:0;z-index:50;height:env(safe-area-inset-top,0px);background:#081A12;pointer-events:none}
+}
 </style></head><body>
 <a class="skip-link" href="#main">Skip to content</a>
 <aside id="side" aria-label="Library navigation">
