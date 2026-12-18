@@ -3473,8 +3473,10 @@ function gtCustom(t){const bg=t.bg||'#081A12',cd=t.card||'#112B20',ar=hex2rgb(t.
 const GTC=(()=>{try{return JSON.parse(localStorage.getItem('gtc')||'{}')}catch{return{}}})(),GTP=new Set(),GK=['bg','card','raise','line','acc','fg','mut','on','tint'];
 const gtEnabled=()=>{try{return localStorage.getItem('gt')!='0'}catch{return true}};
 const gtVars=t=>['d','l'].map(m=>GK.map(k=>`--gt${m}-${k}:${t[m][k]}`).join(';')).join(';');
-function gtKey(l){if(ART.has(l.id)&&l.acmod)return'a'+l.acmod;if(l.img)return'i'+h53(l.img.slice(0,2000)+l.img.length);const s=(l.songs||[]).map(i=>songs.get(i)).find(s=>s&&s.cover);return s?'c'+(s.cvh||s.id):''}
-const gtSrc=l=>ART.has(l.id)&&l.acmod?artUrl(l.id):(l.img||lcover(l));
+/* palette source, in order: the collection's own cover art, then the cover of its first song that has one, then its background artwork */
+const gtSong=l=>(l.songs||[]).map(i=>songs.get(i)).find(s=>s&&s.cover);
+function gtKey(l){if(l.img)return'i'+h53(l.img.slice(0,2000)+l.img.length);const s=gtSong(l);if(s)return'c'+(s.cvh||s.id);return ART.has(l.id)&&l.acmod?'a'+l.acmod:''}
+const gtSrc=l=>{if(l.img)return l.img;const s=gtSong(l);if(s)return cu(s);return ART.has(l.id)&&l.acmod?artUrl(l.id):''};
 function gtSample(u){return new Promise(res=>{const i=new Image();i.onload=()=>{try{const cv=document.createElement('canvas');cv.width=cv.height=32;const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,32,32);const d=x.getImageData(0,0,32,32).data;let r=0,g=0,b=0,w=0;
  for(let p=0;p<d.length;p+=4){if(d[p+3]<128)continue;const R=d[p],G=d[p+1],B=d[p+2],hi=Math.max(R,G,B),lo=Math.min(R,G,B),sat=hi?(hi-lo)/hi:0,lum=(R+G+B)/765,wt=.03+sat*sat*Math.max(.15,1-Math.abs(lum-.5)*1.4);r+=R*wt;g+=G*wt;b+=B*wt;w+=wt}   /* favour vivid mid-brightness pixels over white or black backgrounds */
  if(!w)return res(null);const[h,s]=rgb2hsl([r/w,g/w,b/w]);res({h:Math.round(h),s:Math.min(.6,Math.round((s*1.4+.1)*100)/100)})}catch{res(null)}};i.onerror=()=>res(null);i.src=u})}
