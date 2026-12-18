@@ -86,3 +86,9 @@ Each collection is a game page: a full-width hero, then the music, then optional
 ### Latest player visualiser update
 
 The expanded player now shows a single spectrum visualiser directly beneath the volume control. The visualiser is frameless and has no heading or style selector. Each bar uses a solid colour sampled across the current track's cover artwork, interpolated smoothly from left to right, with a subtle darkening overlay towards the bottom. On wider screens, the spectrum aligns with the lower edge of the cover artwork.
+
+
+## 8. Time-of-day mix and per-game themes
+- **Time-of-day mix:** Home shows a "Morning / Afternoon / Evening / Night mix" tile beside Browse soundtracks, Surprise me and Random soundtrack, and as the last slide of the featured banner. Opening it shows a playlist-style page with Play, Shuffle, Refresh and Save as playlist. Songs are chosen by tempo (BPM, including half and double time), the moods, themes and energy of the playlists they belong to, and your ratings. The mix stays the same while the period lasts, changes when the period changes, and differs from day to day. **Refresh** reshuffles it. Set when each period starts in **Settings → Time of day mix**.
+- **Per-game themes:** each collection gets an interface palette generated from its artwork (dark and light versions). It is applied to the collection page and to the player bar, side panel and full screen player while that game's songs play. In a collection's settings, **Visual theme** lets you choose Automatic, Custom colours (accent, background, cards) or Standard. Custom colours define the dark palette; light mode uses a matching light palette built from the accent. Turn all game themes off in **Settings → Game themes**.
+- No change to `server.py` is needed. Themes sync with the collection record.

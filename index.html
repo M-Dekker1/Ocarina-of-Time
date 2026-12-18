@@ -1289,6 +1289,27 @@ body.wr-open{overflow:hidden}
 .wr-px{position:absolute;top:6px;right:6px;min-width:32px;min-height:32px;color:rgba(255,255,255,.8)}
 .wr-px:hover{background:rgba(255,255,255,.16);color:#fff}
 @media(prefers-reduced-motion:reduce){.wr-seg.cur i{width:100%}}
+
+/* ===== Per-game themes and time-of-day mix ===== */
+[data-gt]{--bg:var(--gtd-bg);--card:var(--gtd-card);--raise:var(--gtd-raise);--line:var(--gtd-line);--acc:var(--gtd-acc);--fg:var(--gtd-fg);--mut:var(--gtd-mut);--on-acc:var(--gtd-on);--tint:var(--gtd-tint);--pg:var(--gtd-bg);color:var(--fg)}
+html[data-theme=light] [data-gt]{--bg:var(--gtl-bg);--card:var(--gtl-card);--raise:var(--gtl-raise);--line:var(--gtl-line);--acc:var(--gtl-acc);--fg:var(--gtl-fg);--mut:var(--gtl-mut);--on-acc:var(--gtl-on);--tint:var(--gtl-tint);--pg:var(--gtl-bg)}
+/* heroes, the floating bar over a hero and the full screen player stay cinematic (dark) in light mode, in the game's own hue */
+html[data-theme=light] [data-gt] .hero,html[data-theme=light] [data-gt] .fbar.ov,html[data-theme=light] #np[data-gt]{--bg:var(--gtd-bg);--card:var(--gtd-card);--raise:var(--gtd-raise);--line:var(--gtd-line);--acc:var(--gtd-acc);--fg:var(--gtd-fg);--mut:var(--gtd-mut);--on-acc:var(--gtd-on);color:var(--fg)}
+body.gt-page,body.gt-page::after{background:var(--gtd-bg)}
+html[data-theme=light] body.gt-page,html[data-theme=light] body.gt-page::after{background:var(--gtl-bg)}
+[data-gt] .catalog-hero-shade{background:linear-gradient(90deg,color-mix(in srgb,var(--gtd-bg) 92%,transparent) 0%,color-mix(in srgb,var(--gtd-bg) 78%,transparent) 42%,color-mix(in srgb,var(--gtd-bg) 30%,transparent) 100%),linear-gradient(0deg,var(--pg) 0%,transparent 72%)}
+#np[data-gt]{background:var(--gtd-bg)}
+#np[data-gt]::before{background:linear-gradient(180deg,color-mix(in srgb,var(--gtd-bg) 45%,transparent),color-mix(in srgb,var(--gtd-bg) 88%,transparent))}
+.gt-ed .gt-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gt-ed .gt-pick label{display:flex;flex-direction:column;gap:4px}
+.gt-ed input[type=color]{width:100%;max-width:none}
+.gt-prev{display:grid;place-items:center;height:76px;border-radius:var(--r-md);border:1px solid var(--line);margin:4px 0 8px}
+.gt-prev .gt-c{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:var(--r-md)}
+.gt-prev b{width:26px;height:26px;border-radius:50%}.gt-prev i{font-style:normal;font-weight:700}
+.discovery-tile.dp-tile{background:linear-gradient(135deg,color-mix(in srgb,var(--dpa) 22%,var(--raise)),var(--card));border-color:color-mix(in srgb,var(--dpa) 38%,var(--line))}
+.dp-tile b{display:flex;align-items:center;gap:8px}.dp-tile b .i{color:var(--dpa)}
+.dp-feat .gold{color:var(--dpa);display:inline-flex;align-items:center;gap:6px}
+.dp-feat .pill{background:var(--dpa);border-color:var(--dpa);color:#0A1C11}
 </style></head><body>
 <a class="skip-link" href="#main">Skip to content</a>
 <aside id="side" aria-label="Library navigation">
@@ -1413,6 +1434,7 @@ function cleanList(l){if(!l||typeof l!='object'||!okId(l.id)||!LIST_TYPES.includ
  if(o.artZoom!==undefined){const n=Number(o.artZoom);o.artZoom=Number.isFinite(n)?Math.max(1,Math.min(2,n)):1.04}
  if(o.artMigrationAt!==undefined){const n=Number(o.artMigrationAt);if(Number.isFinite(n)&&n>0)o.artMigrationAt=n;else delete o.artMigrationAt}
  if(o.color!==undefined&&!/^#[0-9a-fA-F]{6}$/.test(o.color))delete o.color;
+ if(o.theme!==undefined){const t=l.theme,hx=x=>typeof x=='string'&&/^#[0-9a-fA-F]{6}$/.test(x);if(t&&typeof t=='object'&&['custom','off'].includes(t.mode)&&(t.mode=='off'||(hx(t.acc)&&hx(t.bg)&&hx(t.card))))o.theme=t.mode=='off'?{mode:'off'}:{mode:'custom',acc:t.acc,bg:t.bg,card:t.card};else delete o.theme}
  if(o.rating!==undefined)o.rating=Math.max(0,Math.min(5,Math.round(sNum(o.rating))));
  if(o.featured!==undefined&&(!okId(o.featured)||!o.songs.includes(o.featured)))delete o.featured;
  o.pinned=!!o.pinned;
@@ -1723,7 +1745,7 @@ function vSettings(){const sc=cfg.url,sec=(h,b)=>`<div class="set"><h3>${h}</h3>
  +sec('Volume',`<p class="mut">Levels every song to the same loudness so quiet and loud soundtracks don't need the volume turned up and down. Songs are measured once and the result syncs between devices. If sound ever cuts out or stops when the phone locks, switch this off and restart the app.</p><label class="pk"><input type="checkbox" id="nmOn" ${NORM.on?'checked':''}>Normalise volume</label><label>Loudness target</label><select id="nmT">${[[-23,'Quiet (-23 LUFS)'],[-18,'Relaxed (-18 LUFS)'],[-16,'Standard (-16 LUFS)'],[-14,'Loud (-14 LUFS)']].map(([v,l])=>`<option value="${v}" ${NORM.target==v?'selected':''}>${l}</option>`).join('')}</select><p class="mut" id="nmS" data-live></p><div class="row"><button data-act="nmRun">Measure songs now</button></div>`)
  +sec('Tempo (BPM)',`<p class="mut">Each song's tempo is measured once from the audio and syncs between devices. It's most reliable for music with a steady beat. Free-time and ambient pieces are marked as having no steady tempo, and you can type a BPM yourself in Edit info. Automatic results can land on half or double the tempo you'd tap, so smart playlists can match half-time and double-time too.</p><p class="mut" id="bpS" data-live></p><div class="row"><button data-act="bpmRun">Measure songs now</button><button data-act="bpmRedo">Measure all again</button></div>`)
  +sec('Collection previews',`<p class="mut">Opening a collection plays three seconds from each of three random key tracks (or random songs, if you haven't starred any key tracks yet) as quiet background music. Previews are never counted in your stats or shown as now playing, and fade out as soon as you play something. It plays when nothing is playing, including when your music is paused, and is skipped while a song is actively playing. ${colls().filter(c=>(c.keys||[]).length).length} of ${colls().length} collections have key tracks.</p><label class="pk"><input type="checkbox" id="pvOn" ${PV.on?'checked':''}>Play collection previews</label><label for="pvVol">Preview volume: <b id="pvVolV">${Math.round(PV.vol*100)}%</b> of the main volume</label><input type="range" id="pvVol" min="0" max="1" step=".01" value="${PV.vol}">`)
- +sec('Trash',`<p class="mut">${TRASH.length?`${TRASH.length} deleted item${TRASH.length>1?'s':''} kept on this device for 30 days.`:'Songs and lists you delete are kept here for 30 days so you can restore them.'}</p><div class="row"><button data-act="trashOpen">Open trash</button></div>`)
+ +sec('Time of day mix',dpSettingsHtml())+sec('Game themes',gtSettingsHtml())+sec('Trash',`<p class="mut">${TRASH.length?`${TRASH.length} deleted item${TRASH.length>1?'s':''} kept on this device for 30 days.`:'Songs and lists you delete are kept here for 30 days so you can restore them.'}</p><div class="row"><button data-act="trashOpen">Open trash</button></div>`)
  +sec('Keyboard shortcuts',SHORTCUTS.map(([k,d])=>`<div class="srow"><b>${k}</b><span class="mut">${d}</span></div>`).join(''))+'</div>'}
 async function storageInfo(){const e=await(navigator.storage&&navigator.storage.estimate?navigator.storage.estimate():null),el=$('#stu');if(el)el.textContent=e?`${songs.size} songs · ${(e.usage/1e9).toFixed(2)} GB used on this device`:`${songs.size} songs`}
 function plGroup(p,mode){if(!p.col&&!p.ser)return null;const cm=collMap();let col=p.col&&lists.find(x=>x.id==p.col&&x.type=='collection');
@@ -1767,7 +1789,7 @@ function catalogHero(l,kind,opts={}){
  const collections=isSeries?sorted(colls().filter(c=>c.ser==l.id)):[];
  const seriesTracks=isSeries?serSongs(l).filter(i=>songs.has(i)):ids;
  const sourceCount=isPlaylist?new Set(ids.map(i=>collOf(i)).filter(Boolean)).size:0;
- const accent=/^#[0-9a-fA-F]{6}$/.test(l.color||'')?l.color:'#C2D9AE';
+ const accent=kind=='collection'&&gtResolve(l)?'var(--gtd-acc)':(/^#[0-9a-fA-F]{6}$/.test(l.color||'')?l.color:'#C2D9AE');
  const cover=opts.cover||(isPlaylist?plArt(l):isSeries?serArt(l):art(lcover(l),l.name));
  const kicker=isPlaylist?`Playlist${l.pinned?' · Pinned':''}${l.smart?' · Smart playlist':''}`:isSeries?'Game series':(l.kind=='album'?'Album soundtrack':'Game soundtrack');
  const parent=isCollection&&l.ser?lists.find(x=>x.id==l.ser&&x.type=='series'):null;
@@ -1808,7 +1830,7 @@ function vArtist(){const c='artist:'+S.id,ids=ctxIds(c);return`<button class="ic
 function vSearch(){const q=S.q.toLowerCase(),ids=all().filter(s=>(ttl(s)+' '+s.artist+' '+s.album+' '+(s.iga||'')).toLowerCase().includes(q)).sort((a,b)=>ttl(a).localeCompare(ttl(b))).map(s=>s.id).slice(0,200);S.found=ids;
  const ls=[...lists.filter(x=>x.type=='series'),...pls(),...colls().filter(c=>c.id!='all'&&c.id!='fav')].filter(l=>(l.name+' '+(l.desc||'')+' '+(l.subtitle||'')+' '+(l.moods||'')+' '+(l.settings||'')+' '+(l.notes||'')).toLowerCase().includes(q)),cs=colls();
  return`<h2>Series, collections and playlists</h2><div class="grid">${ls.map(l=>card(l.id,l.name,l.type=='playlist'?sub(l,cs):l.type=='series'?'Series':'Collection',lcover(l),'go',l.type=='series'?serArt(l):l.type=='playlist'?plArt(l):'')).join('')||'<p class="mut">No matches.</p>'}</div><h2>Songs</h2>`+(rowsHtml(ids,'search')||'<p class="mut">No matches.</p>')}
-function navKey(){if(S.t=='list'){const l=getList(S.id);return l?({collection:'explore',series:'explore',playlist:'playlists'}[l.type]||'home'):'home'}if(S.t=='artist')return'library';if(S.t=='wrapped')return'stats';return S.t}
+function navKey(){if(S.t=='list'){const l=getList(S.id);return l?({collection:'explore',series:'explore',playlist:'playlists'}[l.type]||'home'):'home'}if(S.t=='artist')return'library';if(S.t=='wrapped')return'stats';if(S.t=='daypart')return'home';return S.t}
 let lastKey='',rq=0;
 /* make clickable non-button elements (chips, tiles, links) reachable by keyboard */
 function a11y(){
@@ -1823,7 +1845,7 @@ function a11y(){
 }
 function render(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;doRender()})}
 function doRender(){keyCol=null;MORE.clear();const nk=navKey(),nk2=S.t+':'+(S.id||'')+(S.q?'q':'');if(nk2!=lastKey)KEEP.clear();viewKey=nk2;{const hl=!S.q&&S.t=='list'&&getList(S.id);document.body.classList.toggle('herotop',!!(hl&&(hl.type=='collection'||hl.type=='series')))}$$('.nv').forEach(b=>{const on=!S.q&&b.dataset.page==nk;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
- const html=S.q?vSearch():({home:vHome,explore:vExplore,library:vLibrary,playlists:vPlaylists,stats:vStats,settings:vSettings,list:vList,artist:vArtist,wrapped:vWrapped}[S.t]||vHome)();mqClear();if(nk2!=lastKey)$('#main').innerHTML=html;else patchMain(html);if(S.t=='settings'&&!S.q){storageInfo();normPaint()}if(io)$$('#main .more').forEach(el=>io.observe(el));recAll();syncPreview();markNow();a11y();fbUpdate();slLayout();slWatch();if(nk2!=lastKey){lastKey=nk2;const m=$('#main');m.classList.remove('pg');void m.offsetWidth;m.classList.add('pg');if(S.t=='list'||S.t=='artist'){requestAnimationFrame(()=>{window.scrollTo({top:0,left:0,behavior:'auto'});document.documentElement.scrollTop=0;document.body.scrollTop=0})}}}
+ const html=S.q?vSearch():({home:vHome,explore:vExplore,library:vLibrary,playlists:vPlaylists,stats:vStats,settings:vSettings,list:vList,artist:vArtist,wrapped:vWrapped,daypart:vDaypart}[S.t]||vHome)();mqClear();if(nk2!=lastKey)$('#main').innerHTML=html;else patchMain(html);if(S.t=='settings'&&!S.q){storageInfo();normPaint()}if(io)$$('#main .more').forEach(el=>io.observe(el));recAll();syncPreview();markNow();a11y();fbUpdate();slLayout();slWatch();if(nk2!=lastKey){lastKey=nk2;const m=$('#main');m.classList.remove('pg');void m.offsetWidth;m.classList.add('pg');if(S.t=='list'||S.t=='artist'){requestAnimationFrame(()=>{window.scrollTo({top:0,left:0,behavior:'auto'});document.documentElement.scrollTop=0;document.body.scrollTop=0})}}}
 /* ---------- stats ---------- */
 let LOG=[],logSeq=0,statsMeta=null;
 const inRange=(e,y,m)=>{const d=new Date(e.t);return(y===''||y==null||d.getFullYear()==y)&&(m===''||m==null||d.getMonth()==m)};
@@ -2133,7 +2155,7 @@ function listSettings(id,tab){const l=lists.find(x=>x.id==id);if(!l)return;ls={i
  const profileFields=l.type=='playlist'?`<div class="profile-editor"><h3>Playlist identity</h3><label>Subtitle / tagline</label><input id="lSub" maxlength="120" value="${esc(l.subtitle||'')}" placeholder="A short line that captures the feeling"><label>Moods and atmosphere <small>Separate tags with commas</small></label><input id="lMoods" value="${esc(l.moods||'')}" placeholder="Dreamlike, nostalgic, mysterious"><label>Settings and themes <small>Separate tags with commas</small></label><input id="lSettings" value="${esc(l.settings||'')}" placeholder="Exploration, wilderness, ancient ruins"><label>Energy</label><select id="lEnergy"><option value="">Not specified</option>${['Ambient','Relaxed','Moderate','Energetic','Intense'].map(x=>`<option ${l.energy==x?'selected':''}>${x}</option>`).join('')}</select><label>Personal rating</label><select id="lRating">${[0,1,2,3,4,5].map(x=>`<option value="${x}" ${(+l.rating||0)==x?'selected':''}>${x?('★'.repeat(x)+'☆'.repeat(5-x)):'Not rated'}</option>`).join('')}</select><label>Personal notes</label><textarea id="lNotes" rows="3" placeholder="Your thoughts, memories or curation notes…">${esc(l.notes||'')}</textarea><label class="pk"><input type="checkbox" id="lPinned" ${l.pinned?'checked':''}>Pin this playlist on Home</label><label>Featured track <small>Optional highlight</small></label><select id="lFeatured"><option value="">No featured track</option>${(l.songs||[]).filter(i=>songs.has(i)).map(i=>`<option value="${esc(i)}" ${l.featured==i?'selected':''}>${esc(ttl(songs.get(i)))}</option>`).join('')}</select></div>`:l.type=='collection'?`<div class="profile-editor"><h3>Personal collection details</h3><label>Personal rating</label><select id="lRating">${[0,1,2,3,4,5].map(x=>`<option value="${x}" ${(+l.rating||0)==x?'selected':''}>${x?('★'.repeat(x)+'☆'.repeat(5-x)):'Not rated'}</option>`).join('')}</select><label>Personal notes</label><textarea id="lNotes" rows="3" placeholder="Your notes about this soundtrack…">${esc(l.notes||'')}</textarea></div>`:'';
  const sharedArt=l.type=='collection'||l.type=='series';
  const sharedArtEditor=sharedArt?`<label>${l.type=='series'?'Series':'Collection'} background artwork <small>One wide image used behind this ${l.type=='series'?'series':'collection'} page.</small></label><div class="row" style="align-items:center"><div class="kap" id="kaP">${artUrl(l.id)?`<img src="${artUrl(l.id)}" alt="" style="object-position:${ls.artX}% ${ls.artY}%;transform:scale(${ls.artZoom})">`:''}</div><input id="kaF" type="file" accept="image/*"><button data-act="kaX">Remove</button></div><div class="art-crop-controls"><label>Horizontal position <span id="artXVal">${ls.artX}%</span><input id="lArtX" type="range" min="0" max="100" value="${ls.artX}"></label><label>Vertical position <span id="artYVal">${ls.artY}%</span><input id="lArtY" type="range" min="0" max="100" value="${ls.artY}"></label><label>Zoom / crop <span id="artZoomVal">${Math.round(ls.artZoom*100)}%</span><input id="lArtZoom" type="range" min="1" max="2" step="0.01" value="${ls.artZoom}"></label></div>`:'';
- const det=`<label>Name</label><input id="lN" value="${esc(l.name)}"><label>Description</label><textarea id="lD" rows="3">${esc(l.desc||'')}</textarea>${profileFields}${detailFields(l)}${l.type=='playlist'?`<label>Collection</label><select id="lCol"><option value="">(none)</option>${lists.filter(c=>c.type=='collection').map(c=>`<option value="${esc(c.id)}" ${l.col==c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select>`:''}${l.type!='series'?`<label>Series</label><select id="lSer"><option value="">(none)</option>${lists.filter(x=>x.type=='series').map(x=>`<option value="${esc(x.id)}" ${l.ser==x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`:''}<label>Cover art</label><div class="row" style="align-items:center"><div class="sm" id="lP" style="width:70px;height:70px">${(l.type=='series'&&!l.img?serArt(l):art(l.img||lcover(l),l.name))}</div><input id="lC" type="file" accept="image/*"><button data-act="lNoImg">Use default</button></div>${l.type=='playlist'?`<label>Playlist accent colour</label><input id="lColor" type="color" value="${/^#[0-9a-fA-F]{6}$/.test(l.color||'')?l.color:'#B9D1A8'}"><label>Playlist background artwork <small>Optional wide image used behind this playlist page</small></label><div class="row" style="align-items:center"><div class="kap" id="lBgP">${l.bg?`<img src="${l.bg}" alt="">`:''}</div><input id="lBG" type="file" accept="image/*"><button data-act="lBgNo">Remove</button></div>`:l.type=='collection'?`<label>Collection accent colour</label><input id="lColor" type="color" value="${/^#[0-9a-fA-F]{6}$/.test(l.color||'')?l.color:'#B9D1A8'}">${sharedArtEditor}`:sharedArtEditor}`;
+ const det=`<label>Name</label><input id="lN" value="${esc(l.name)}"><label>Description</label><textarea id="lD" rows="3">${esc(l.desc||'')}</textarea>${profileFields}${detailFields(l)}${l.type=='playlist'?`<label>Collection</label><select id="lCol"><option value="">(none)</option>${lists.filter(c=>c.type=='collection').map(c=>`<option value="${esc(c.id)}" ${l.col==c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select>`:''}${l.type!='series'?`<label>Series</label><select id="lSer"><option value="">(none)</option>${lists.filter(x=>x.type=='series').map(x=>`<option value="${esc(x.id)}" ${l.ser==x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`:''}<label>Cover art</label><div class="row" style="align-items:center"><div class="sm" id="lP" style="width:70px;height:70px">${(l.type=='series'&&!l.img?serArt(l):art(l.img||lcover(l),l.name))}</div><input id="lC" type="file" accept="image/*"><button data-act="lNoImg">Use default</button></div>${l.type=='playlist'?`<label>Playlist accent colour</label><input id="lColor" type="color" value="${/^#[0-9a-fA-F]{6}$/.test(l.color||'')?l.color:'#B9D1A8'}"><label>Playlist background artwork <small>Optional wide image used behind this playlist page</small></label><div class="row" style="align-items:center"><div class="kap" id="lBgP">${l.bg?`<img src="${l.bg}" alt="">`:''}</div><input id="lBG" type="file" accept="image/*"><button data-act="lBgNo">Remove</button></div>`:l.type=='collection'?`${themeEditor(l)}${sharedArtEditor}`:sharedArtEditor}`;
  sheet(`<h3>${({collection:'Collection',playlist:'Playlist',series:'Series'})[l.type]} settings</h3>`+(isC?`<div class="tabs" role="tablist">${TT.map(([k,n])=>`<button class="tab${k=='details'?' on':''}" role="tab" aria-selected="${k=='details'}" data-act="lTab" data-t="${k}">${n}</button>`).join('')}</div>`:'')+`<div class="tp" data-tp="details">${det}</div>`+(isC?`<div class="tp" data-tp="world" hidden><div id="wBody">${wBodyHtml()}</div></div><div class="tp" data-tp="exp" hidden><div id="eBody">${eBodyHtml(l)}</div></div><div class="tp" data-tp="rel" hidden><div id="rBody">${rBodyHtml(l)}</div></div>`:'')+`<div class="row"><button class="p" data-act="lSave">Save</button><button data-act="lDel">Delete ${l.type}</button></div>`);
  if(isC&&tab&&tab!='details')A.lTab({dataset:{t:tab}})}
 
@@ -2230,7 +2252,7 @@ function featPicks(){const cols=colls().filter(c=>c.songs.length);if(!cols.lengt
  const mp=[...cols].sort((a,b)=>score(b)-score(a))[0];if(score(mp)>0)push(mp,'One of your most played');
  push([...cols].sort((a,b)=>created(b)-created(a))[0],'Recently added');
  const rest=cols.filter(c=>!used.has(c.id));if(rest.length)push(rest[Math.floor(featSeed*rest.length)],'Random pick');return out}
-function featHtml(){const ps=featPicks();if(!ps.length)return'';const i=Math.min(featIdx,ps.length-1),{c,why}=ps[i],id=esc(c.id),st=lstats(c),anim=featAnim?' fh-in':'';featAnim=false;
+function featHtml(){const ps=featPicks();if(!ps.length)return'';const i=Math.min(featIdx,ps.length-1),anim0=featAnim?' fh-in':'';if(ps[i].dp){featAnim=false;return dpFeat(ps,i,anim0)}const{c,why}=ps[i],id=esc(c.id),st=lstats(c),anim=anim0;featAnim=false;
  const sd=c.desc?c.desc:[pn(c.songs.length,'song'),splitList(c.console)[0],c.year].filter(Boolean).join(' · ');
  return`<div class="hero fh${anim}"><div class="hbgw">${heroBg(c)}</div><div class="hov"></div><div class="hc"><div class="hcov">${art(lcover(c),c.name)}</div><div class="hi"><div class="fl"><span class="gold">Featured collection</span><small>${esc(why)}</small></div><h1>${esc(c.name)}</h1><p class="desc" title="${esc(sd)}">${esc(sd)}</p><div class="row"><button class="pill" data-act="featPlay" data-id="${id}">${ic('play')} Play Collection</button><button data-act="go" data-id="${id}">View</button></div></div></div><div class="dots">${ps.map((_,k)=>`<i class="${k==i?'on':''}" data-act="fdot" data-i="${k}"></i>`).join('')}</div>${ps.length>1?`<button class="fnav l" data-act="fprev" aria-label="Previous featured collection">${ic('chevL')}</button><button class="fnav r" data-act="fnext" aria-label="Next featured collection">${ic('chevR')}</button>`:''}</div>`}
 function keyRow(k,i,col){const s=songs.get(k);return`<div class="song krow${isNow(k)?' now':''}" data-act="play" data-id="${k}" data-ctx="kt:${esc(col)}" data-col="${esc(col)}"><button class="ic grip" data-act="noop" data-grip="${i}" title="Drag to reorder">${ic('grip')}</button><span class="kn">${i+1}</span><div class="sm">${art(cu(s),ttl(s))}${isNow(k)?eqH:''}</div><div class="t"><b>${esc(ttl(s))}</b><small>${esc(s.artist||'Unknown artist')}</small></div><button class="ic kb on" data-act="keyT" data-id="${k}" data-col="${esc(col)}" title="Remove from key tracks">${ic('starFill')}</button><span class="dur">${s.dur?fm(s.dur):''}</span><button class="ic" data-act="smenu" data-id="${k}" data-ctx="${esc(col)}" aria-label="More options">${ic('more')}</button></div>`}
@@ -2600,11 +2622,11 @@ favf:()=>{S.fav=!S.fav;S.sc=null;S.lb=false;render()},lbf:()=>{S.lb=!S.lb;S.fav=
   it.push(['Delete from library',async()=>{if(!(await askC(`Delete ${sel.size} songs from your library?`)))return;const es=await trashSongs([...sel]);endSel();render();toast(`${es.length} song${es.length==1?'':'s'} deleted`,()=>undoTrash(es))}]);menu(sel.size+' songs',it)},
  lNoImg:()=>{const l=lists.find(x=>x.id==ls.id);ls.img='';$('#lP').innerHTML=l.type=='series'?serArt({...l,img:''}):art(lcover({songs:l.songs}),l.name)},
  lBgNo:()=>{ls.bg='';if($('#lBgP'))$('#lBgP').innerHTML=''},
- lSave:async()=>{if(ls.pending)await ls.pending;const l=lists.find(x=>x.id==ls.id),n=$('#lN').value.trim();if(!n)return toast('Enter a name');Object.assign(l,{name:n,desc:$('#lD').value.trim(),img:ls.img,mod:Date.now()});if(l.type=='playlist')l.bg=ls.bg||'';else{delete l.bg;const ax=$('#lArtX'),ay=$('#lArtY'),az=$('#lArtZoom');l.artX=Math.max(0,Math.min(100,ax?+ax.value:50));l.artY=Math.max(0,Math.min(100,ay?+ay.value:28));l.artZoom=Math.max(1,Math.min(2,az?+az.value:1.04))}if($('#lSub')){l.subtitle=$('#lSub').value.trim();l.moods=$('#lMoods').value.trim();l.settings=$('#lSettings').value.trim();l.energy=$('#lEnergy').value;l.rating=+$('#lRating').value||0;l.notes=$('#lNotes').value.trim();l.pinned=$('#lPinned').checked;l.featured=$('#lFeatured').value||undefined;l.color=$('#lColor').value} else if($('#lRating')){l.rating=+$('#lRating').value||0;l.notes=$('#lNotes').value.trim();l.color=$('#lColor').value}if($('#lCol'))l.col=$('#lCol').value||undefined;if($('#lSer'))l.ser=$('#lSer').value||undefined;
+ lSave:async()=>{if(ls.pending)await ls.pending;const l=lists.find(x=>x.id==ls.id),n=$('#lN').value.trim();if(!n)return toast('Enter a name');Object.assign(l,{name:n,desc:$('#lD').value.trim(),img:ls.img,mod:Date.now()});if(l.type=='playlist')l.bg=ls.bg||'';else{delete l.bg;const ax=$('#lArtX'),ay=$('#lArtY'),az=$('#lArtZoom');l.artX=Math.max(0,Math.min(100,ax?+ax.value:50));l.artY=Math.max(0,Math.min(100,ay?+ay.value:28));l.artZoom=Math.max(1,Math.min(2,az?+az.value:1.04))}if($('#lSub')){l.subtitle=$('#lSub').value.trim();l.moods=$('#lMoods').value.trim();l.settings=$('#lSettings').value.trim();l.energy=$('#lEnergy').value;l.rating=+$('#lRating').value||0;l.notes=$('#lNotes').value.trim();l.pinned=$('#lPinned').checked;l.featured=$('#lFeatured').value||undefined;l.color=$('#lColor').value} else if($('#lRating')){l.rating=+$('#lRating').value||0;l.notes=$('#lNotes').value.trim();if($('#lColor'))l.color=$('#lColor').value}if($('#lCol'))l.col=$('#lCol').value||undefined;if($('#lSer'))l.ser=$('#lSer').value||undefined;
   for(const[k,i]of[['console','dCon'],['year','dYear'],['dev','dDev'],['pub','dPub'],['comp','dComp'],['genre','dGen'],['syear','dSY'],['awards','dAw']]){const e=$('#'+i);if(e)l[k]=e.value.trim()}
   if($('#dKind'))l.kind=$('#dKind').value;
   if(ls.artBlob){const c=Date.now();ART.set(l.id,{blob:ls.artBlob,cmod:c});await put('art',{id:l.id,blob:ls.artBlob,cmod:c});l.acmod=c}
-  else if(ls.artDel&&ART.has(l.id)){ART.delete(l.id);await del('art',l.id);l.acmod=0}applyWE(l);await put('lists',l);closeSheet();render()},
+  else if(ls.artDel&&ART.has(l.id)){ART.delete(l.id);await del('art',l.id);l.acmod=0}applyWE(l);gtSave(l);await put('lists',l);closeSheet();render()},
  lDel:async()=>{const l=lists.find(x=>x.id==ls.id);if(!l||!(await askC(`Delete "${l.name}"? Songs stay in your library, and you can restore it from Settings, Trash.`)))return;
   const e={id:'list:'+l.id,kind:'list',at:Date.now(),rec:l,extra:{}},a=ART.get(l.id);if(a)e.extra.art={blob:a.blob,cmod:a.cmod};
   if(l.type=='series')e.extra.kids=lists.filter(x=>x.type=='collection'&&x.ser==l.id).map(x=>x.id);
@@ -3083,7 +3105,7 @@ function homeActivity(){
  const rediscover=old.length?old:unplayed;
  const section=(title,ids,ctx)=>ids.length?`<h2>${title}</h2>${ids.map(i=>row(i,ctx)).join('')}`:'';
  return (recent.length?`<h2>Recently played</h2>${recent.map(i=>row(i,'history')).join('')}`:'')
- + `<h2>Explore your music</h2><div class="discovery-panel"><div class="discovery-tile" data-act="goExplore"><b>Browse soundtracks</b><small>Find music by game, series and more</small></div><div class="discovery-tile" data-act="randomSong"><b>Surprise me</b><small>Play a random track from your library</small></div><div class="discovery-tile" data-act="randomCollection"><b>Random soundtrack</b><small>Jump into a game soundtrack</small></div></div>`;
+ + `<h2>Explore your music</h2><div class="discovery-panel"><div class="discovery-tile" data-act="goExplore"><b>Browse soundtracks</b><small>Find music by game, series and more</small></div><div class="discovery-tile" data-act="randomSong"><b>Surprise me</b><small>Play a random track from your library</small></div><div class="discovery-tile" data-act="randomCollection"><b>Random soundtrack</b><small>Jump into a game soundtrack</small></div>${dpTile()}</div>`;
 }
 vHome=function(){return baseHome()+homeActivity()};
 function savedExploreViews(){try{return JSON.parse(localStorage.getItem('ocarinaExploreViews')||'[]')}catch{return []}}
@@ -3144,7 +3166,7 @@ function exploreResults(){
 }
 vExplore=function(){return phead('Explore',`<button data-act="newList" data-k="series">New series</button><button class="p" data-act="newList" data-k="collection">${ic('plus')} New collection</button>`)+exploreResults()};
 const oldDoRender=doRender;
-doRender=function(){oldDoRender();};
+doRender=function(){oldDoRender();gtRefresh()};
 
 (async()=>{
  await open();(await idb('songs','readonly',s=>s.getAll())).forEach(s=>songs.set(s.id,s));for(const s of songs.values())SNAP.set(s.id,TRK.map(k=>jv(s[k])));lists=await idb('lists','readonly',s=>s.getAll());
@@ -3365,4 +3387,117 @@ function reviewPromo(){if(!LOG.length)return'';const now=new Date(),y=now.getFul
  return it.filter(i=>!hide.has(i.k)).map(i=>`<div class="wr-promo" role="button" tabindex="0" data-act="wrOpen" data-y="${i.y}" data-m="${i.m}">${wrBgDiv(wrData(i.y,i.m))}<div class="wr-pt"><small>${i.tag}</small><b>${esc(i.t)}</b><span>${i.s}</span></div><span class="wr-pgo">${ic('play')}</span><button class="ic wr-px" data-act="wrHide" data-k="${i.k}" aria-label="Dismiss">${ic('x')}</button></div>`).join('')}
 A.wrHide=t=>{const a=wrHidden();a.push(t.dataset.k);try{localStorage.setItem('wrHide',JSON.stringify(a.slice(-20)))}catch{}render()};
 A.wrHub=()=>{endSel();closeNp();hist=[];S={t:'wrapped'};$('#q').value='';render();scrollTo(0,0)};
+
+/* ===== Time-of-day mix =====
+   A small mix chosen for the time of day (morning, afternoon, evening, night). Songs are scored on tempo, the moods and energy of the
+   playlists they belong to, and your ratings. The pick is seeded by the date and period, so it stays put while the period lasts, changes
+   when the period changes, and differs from day to day. Refresh reshuffles it on demand. */
+Object.assign(ICONS,{
+ sunrise:'<path d="M17 18a5 5 0 0 0-10 0M12 2v7M4.2 10.2l1.4 1.4M1 18h2M21 18h2M18.4 11.6l1.4-1.4M23 22H1M8 6l4-4 4 4"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ sunset:'<path d="M17 18a5 5 0 0 0-10 0M12 9V2M4.2 10.2l1.4 1.4M1 18h2M21 18h2M18.4 11.6l1.4-1.4M23 22H1M16 5l-4 4-4-4"/>',
+ moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'});
+const DP=[
+ {k:'morning',label:'Morning',icon:'sunrise',acc:'#E6C36B',bpm:[85,125],ec:1.4,kw:['peace','calm','bright','hope','gentle','warm','morning','sunrise','cheer','pastoral','village','nature'],blurb:'Gentle, bright themes to ease into the day.'},
+ {k:'afternoon',label:'Afternoon',icon:'sun',acc:'#8FCB9B',bpm:[105,150],ec:2.6,kw:['adventure','explor','upbeat','playful','energ','journey','travel','heroic','field','town'],blurb:'Brisk, adventurous themes for the busy middle of the day.'},
+ {k:'evening',label:'Evening',icon:'sunset',acc:'#E39A72',bpm:[75,110],ec:1.5,kw:['nostalg','warm','reflect','melanchol','sunset','wist','tender','memor','dream','bittersweet','town'],blurb:'Warm, reflective themes as the day winds down.'},
+ {k:'night',label:'Night',icon:'moon',acc:'#8EA2E6',bpm:[40,90],ec:.5,kw:['dream','myster','ambient','quiet','night','dark','calm','lull','moon','sleep','ethereal','star'],blurb:'Slow, dreamlike themes for the late hours.'}];
+const DPEN=['Ambient','Relaxed','Moderate','Energetic','Intense'],dpHl=h=>(h%12||12)+(h<12?' AM':' PM');
+function dpHours(){try{const v=JSON.parse(localStorage.getItem('dpHours')||'null');if(Array.isArray(v)&&v.length==4&&v.every(x=>Number.isInteger(x)&&x>=0&&x<24))return v}catch{}return[5,12,17,22]}
+function dpPeriod(d=new Date()){const st=dpHours(),h=d.getHours()+d.getMinutes()/60;let bi=0,bo=99;
+ st.forEach((s,i)=>{const o=(h-s+24)%24;if(o<bo){bo=o;bi=i}});
+ let nj=-1,no=99;st.forEach((s,j)=>{if(j==bi)return;const o=((s-h+24)%24)||24;if(o<no){no=o;nj=j}});
+ const sd=new Date(d.getTime()-bo*36e5);
+ return{...DP[bi],i:bi,key:bi+'@'+sd.getFullYear()+'-'+(sd.getMonth()+1)+'-'+sd.getDate(),next:nj>=0?`${DP[nj].label} mix at ${dpHl(st[nj])}`:''}}
+const dpRand=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const dpRead=()=>{try{return JSON.parse(localStorage.getItem('dpR')||'null')||{}}catch{return{}}},dpCount=k=>{const r=dpRead();return r.k==k?r.n||0:0};
+let DPC=null,dpLastKey='';
+function dpMeta(){return memo('dpm',()=>{const m=new Map(),add=(id,t,e)=>{const o=m.get(id)||{t:'',e:new Set()};o.t+=' '+t;if(e)o.e.add(e);m.set(id,o)};
+ for(const p of pls()){const t=[p.moods,p.settings,p.name,p.subtitle].join(' ').toLowerCase();for(const id of p.songs||[])add(id,t,p.energy)}
+ for(const c of colls()){const t=[c.genre,c.desc].join(' ').toLowerCase();for(const id of c.songs||[])add(id,t)}return m})}
+function dpBuild(p,k){const rnd=dpRand(parseInt(h53(k),36)>>>0),meta=dpMeta(),cm=collMap(),now=Date.now();
+ const pool=[...songs.values()].filter(s=>haveBlob.has(s.id)||cfg.url).sort((a,b)=>a.id<b.id?-1:1).map(s=>{const m=meta.get(s.id)||{t:'',e:new Set()};let b=.35;
+  if(s.bpm===0)b=p.k=='afternoon'?.15:p.k=='evening'?.6:.8;   /* no steady pulse: ambient music suits the quiet hours */
+  else if(s.bpm>0){b=0;for(const[v,pen]of[[s.bpm,0],[s.bpm*2,.2],[s.bpm/2,.2]]){const d=v<p.bpm[0]?p.bpm[0]-v:v>p.bpm[1]?v-p.bpm[1]:0;b=Math.max(b,1-d/35-pen)}}
+  let e=.3;for(const x of m.e){const i=DPEN.indexOf(x);if(i>=0)e=Math.max(e,1-Math.min(1,Math.abs(i-p.ec)/2.5))}
+  const mo=Math.min(1.6,p.kw.filter(w=>m.t.includes(w)).length*.55);
+  let sc=Math.max(0,b)*1.2+e+mo+(s.rating?s.rating/5*.9:.2)+(s.fav?.3:0)+(s.plays?0:.1)+rnd()*.55;
+  if(s.lp&&now-s.lp<432e5)sc-=.5;return{id:s.id,sc:sc*skipF(s)}}).sort((a,b)=>b.sc-a.sc);
+ const out=[],cnt=new Map();   /* at most two songs from one game, so the mix has range */
+ for(const x of pool){const c=cm.get(x.id)||x.id;if((cnt.get(c)||0)>=2)continue;cnt.set(c,(cnt.get(c)||0)+1);out.push(x.id);if(out.length>=12)break}
+ for(const x of pool){if(out.length>=12)break;if(!out.includes(x.id))out.push(x.id)}
+ return out}
+function dpPicks(){if(songs.size<3)return[];const p=dpPeriod(),k=p.key+':'+dpCount(p.key);
+ if(DPC&&DPC.k==k&&DPC.ids.every(i=>songs.has(i)))return DPC.ids;
+ let c=null;try{c=JSON.parse(localStorage.getItem('dpPick')||'null')}catch{}
+ let ids=c&&c.k==k?c.ids.filter(i=>songs.has(i)):null;
+ if(!ids||ids.length<Math.min(6,songs.size)){ids=dpBuild(p,k);try{localStorage.setItem('dpPick',JSON.stringify({k,ids}))}catch{}}
+ DPC={k,ids};return ids}
+function dpRefresh(){const p=dpPeriod();try{localStorage.setItem('dpR',JSON.stringify({k:p.key,n:dpCount(p.key)+1}))}catch{}DPC=null}
+const _ci=ctxIds;ctxIds=c=>c=='dayp'?dpPicks().filter(i=>songs.has(i)):_ci(c);
+const _fp=featPicks;featPicks=function(){const o=_fp();if(dpPicks().length>=3)o.push({dp:1});return o};
+function dpTile(){const ids=dpPicks();if(!ids.length)return'';const p=dpPeriod();return`<div class="discovery-tile dp-tile" style="--dpa:${p.acc}" data-act="goDaypart"><b>${ic(p.icon)} ${p.label} mix</b><small>${pn(ids.length,'song')} picked for this time of day</small></div>`}
+function dpFeat(ps,i,anim){const p=dpPeriod(),pl={id:'dayp',type:'playlist',songs:dpPicks(),name:p.label+' mix'};
+ return`<div class="hero fh dp-feat${anim}" style="--dpa:${p.acc}"><div class="hbgw">${heroBg(pl)}</div><div class="hov"></div><div class="hc"><div class="hcov">${plArt(pl)}</div><div class="hi"><div class="fl"><span class="gold">${ic(p.icon)} ${p.label} mix</span><small>Picked for this time of day</small></div><h1>${esc(pl.name)}</h1><p class="desc">${esc(p.blurb)}</p><div class="row"><button class="pill" data-act="plall" data-id="dayp">${ic('play')} Play mix</button><button data-act="goDaypart">View</button></div></div></div><div class="dots">${ps.map((_,k)=>`<i class="${k==i?'on':''}" data-act="fdot" data-i="${k}"></i>`).join('')}</div>${ps.length>1?`<button class="fnav l" data-act="fprev" aria-label="Previous featured item">${ic('chevL')}</button><button class="fnav r" data-act="fnext" aria-label="Next featured item">${ic('chevR')}</button>`:''}</div>`}
+function vDaypart(){const p=dpPeriod(),ids=dpPicks().filter(i=>songs.has(i));
+ if(!ids.length)return`<div class="empty"><h2>No mix yet</h2><p class="mut">Add a few songs and a mix for this time of day will appear here.</p></div>`;
+ const pl={id:'dayp',type:'playlist',songs:ids,name:p.label+' mix'},dur=ids.reduce((n,i)=>n+((songs.get(i)||{}).dur||0),0),games=new Set(ids.map(i=>collOf(i)).filter(Boolean)).size;
+ return fbar(pl.name,1)+`<section class="hero ct catalog-hero dp-hero" data-kind="playlist" style="--list-accent:${p.acc}"><div class="hbgw">${heroBg(pl)}</div><div class="catalog-hero-shade"></div><div class="catalog-hero-inner"><div class="catalog-cover">${plArt(pl)}<span class="catalog-cover-mark">${ic(p.icon)}</span></div><div class="catalog-copy"><div class="catalog-kicker"><span>Made for your ${p.label.toLowerCase()}</span></div><h1>${esc(pl.name)}</h1><p class="catalog-subtitle">${esc(p.blurb)}</p><p class="desc">Matched to this time of day by tempo, mood, energy and your ratings.${p.next?' Next up: '+esc(p.next)+'.':''}</p><div class="catalog-stats">${[['TRACKS',ids.length],['DURATION',fmtT(dur)],['SOUNDTRACKS',games]].map(([a,b])=>`<div class="catalog-stat"><b>${esc(b)}</b><small>${a}</small></div>`).join('')}</div><div class="catalog-actions"><button class="pill" data-act="plall" data-id="dayp">${ic('play')} Play</button><button class="catalog-icon" data-act="shuf" data-id="dayp" title="Shuffle" aria-label="Shuffle">${ic('shuffle')}</button><button class="catalog-secondary" data-act="dpRefresh">${ic('refresh')} Refresh</button><button class="catalog-secondary" data-act="dpSave">${ic('plus')} Save as playlist</button></div></div></div></section><div class="bar" style="align-items:center"><h2>Songs <small style="display:inline">${ids.length}</small></h2><div class="row" style="margin:0"><button data-act="selStart" data-ctx="dayp">Select</button></div></div>`+rowsHtml(ids,'dayp')}
+function dpSettingsHtml(){const st=dpHours(),p=dpPeriod();
+ return`<p class="mut">A small mix on Home that suits the time of day, matched on tempo, moods, energy and your ratings. It changes when the period changes and brings different songs each day. It is currently <b>${p.label}</b>. Choose when each period begins.</p>`
+ +DP.map((x,i)=>`<label for="dph${i}">${x.label} starts at</label><select id="dph${i}" data-dph="${i}">${[...Array(24).keys()].map(h=>`<option value="${h}" ${st[i]==h?'selected':''}>${dpHl(h)}</option>`).join('')}</select>`).join('')
+ +`<div class="row"><button data-act="dpRefresh">${ic('refresh')} Refresh mix now</button><button data-act="dpReset">Reset hours</button></div>`}
+A.goDaypart=()=>{closeNp();endSel();hist.push(S);S={t:'daypart'};render();scrollTo(0,0)};
+A.dpRefresh=()=>{dpRefresh();render();toast('Mix refreshed')};
+A.dpReset=()=>{try{localStorage.removeItem('dpHours')}catch{}DPC=null;render();toast('Hours reset')};
+A.dpSave=async()=>{const p=dpPeriod(),ids=dpPicks();if(!ids.length)return;
+ const l=await mkList({name:`${p.label} mix · ${new Date().toLocaleDateString(undefined,{day:'numeric',month:'short'})}`,type:'playlist',songs:ids.slice(),subtitle:p.blurb,color:p.acc});
+ hist.push(S);S={t:'list',id:l.id};render();scrollTo(0,0);toast('Saved as a playlist')};
+dpLastKey=dpPeriod().key;
+setInterval(()=>{const k=dpPeriod().key;if(k!==dpLastKey){dpLastKey=k;DPC=null;if(S.t=='home'||S.t=='daypart')render()}},60000);
+
+/* ===== Per-game themes =====
+   Each collection gets an interface palette (dark and light versions) built from its artwork, or from three colours you choose.
+   It is applied to the collection page, and to the player bar, side panel and full screen player while that game's songs play. */
+const hs=(h,s,l)=>`hsl(${Math.round(h)} ${Math.round(s*100)}% ${l}%)`;
+const hex2rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const rgb2hsl=([r,g,b])=>{r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn,l=(mx+mn)/2;let h=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));h=mx==r?((g-b)/d)%6:mx==g?(b-r)/d+2:(r-g)/d+4;h=(h*60+360)%360}return[h,s,l]};
+const lumOf=([r,g,b])=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(r)+.7152*f(g)+.0722*f(b)};
+const hslHex=(h,s,l)=>{const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12,c=l-a*Math.max(-1,Math.min(k-3,9-k,1));return Math.round(255*c).toString(16).padStart(2,'0')};return'#'+f(0)+f(8)+f(4)};
+function gtFromHue(h,s){const S0=Math.max(.2,Math.min(.6,s));return{
+ d:{bg:hs(h,S0*.5,6.5),card:hs(h,S0*.48,11),raise:hs(h,S0*.45,16),line:hs(h,S0*.35,21),acc:hs(h,Math.min(.55,S0+.05),74),fg:hs(h,.2,92),mut:hs(h,.12,69),on:hs(h,.5,8),tint:hs(h,S0,42)},
+ l:{bg:hs(h,.3,95),card:'#fff',raise:hs(h,.28,90),line:hs(h,.2,82),acc:hs(h,Math.min(.6,S0+.1),29),fg:hs(h,.35,10),mut:hs(h,.12,35),on:'#fff',tint:hs(h,S0,42)}}}
+/* your three colours define the dark palette; light mode takes a matching light palette from the accent's hue */
+function gtCustom(t){const bg=t.bg||'#081A12',cd=t.card||'#112B20',ar=hex2rgb(t.acc),[h,s]=rgb2hsl(ar),dark=lumOf(hex2rgb(bg))<.35,fg=dark?'#ECF2E8':'#14231B';
+ return{d:{bg,card:cd,raise:`color-mix(in srgb,${cd} 84%,${t.acc})`,line:`color-mix(in srgb,${cd} 80%,${fg})`,acc:t.acc,fg,mut:dark?'#A4B6A8':'#54665B',on:lumOf(ar)>.4?'#07170F':'#fff',tint:t.acc},l:gtFromHue(h,s).l}}
+const GTC=(()=>{try{return JSON.parse(localStorage.getItem('gtc')||'{}')}catch{return{}}})(),GTP=new Set(),GK=['bg','card','raise','line','acc','fg','mut','on','tint'];
+const gtEnabled=()=>{try{return localStorage.getItem('gt')!='0'}catch{return true}};
+const gtVars=t=>['d','l'].map(m=>GK.map(k=>`--gt${m}-${k}:${t[m][k]}`).join(';')).join(';');
+function gtKey(l){if(ART.has(l.id)&&l.acmod)return'a'+l.acmod;if(l.img)return'i'+h53(l.img.slice(0,2000)+l.img.length);const s=(l.songs||[]).map(i=>songs.get(i)).find(s=>s&&s.cover);return s?'c'+(s.cvh||s.id):''}
+const gtSrc=l=>ART.has(l.id)&&l.acmod?artUrl(l.id):(l.img||lcover(l));
+function gtSample(u){return new Promise(res=>{const i=new Image();i.onload=()=>{try{const cv=document.createElement('canvas');cv.width=cv.height=32;const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,32,32);const d=x.getImageData(0,0,32,32).data;let r=0,g=0,b=0,w=0;
+ for(let p=0;p<d.length;p+=4){if(d[p+3]<128)continue;const R=d[p],G=d[p+1],B=d[p+2],hi=Math.max(R,G,B),lo=Math.min(R,G,B),sat=hi?(hi-lo)/hi:0,lum=(R+G+B)/765,wt=.03+sat*sat*Math.max(.15,1-Math.abs(lum-.5)*1.4);r+=R*wt;g+=G*wt;b+=B*wt;w+=wt}   /* favour vivid mid-brightness pixels over white or black backgrounds */
+ if(!w)return res(null);const[h,s]=rgb2hsl([r/w,g/w,b/w]);res({h:Math.round(h),s:Math.min(.6,Math.round((s*1.4+.1)*100)/100)})}catch{res(null)}};i.onerror=()=>res(null);i.src=u})}
+function gtAuto(l){const k=gtKey(l);if(!k)return null;const c=GTC[l.id];if(c&&c.k==k)return c;
+ if(!GTP.has(l.id+k)){GTP.add(l.id+k);const u=gtSrc(l);if(u)gtSample(u).then(r=>{if(!r)return;GTC[l.id]={k,h:r.h,s:r.s};try{localStorage.setItem('gtc',JSON.stringify(GTC))}catch{}gtRefresh()})}return null}
+function gtResolve(l){if(!l||l.type!='collection'||!gtEnabled())return null;const t=l.theme;if(t&&t.mode=='off')return null;
+ if(t&&t.mode=='custom'&&t.acc)return gtCustom(t);const a=gtAuto(l);return a?gtFromHue(a.h,a.s):null}
+function gtApply(el,t){if(!el)return;const v=t?gtVars(t):'';if(el._gt===v)return;el._gt=v;if(t){el.setAttribute('data-gt','1');el.setAttribute('style',v)}else{el.removeAttribute('data-gt');el.removeAttribute('style')}}
+function gtRefresh(){const l=S.t=='list'&&!S.q?lists.find(x=>x.id==S.id):null,pt=l?gtResolve(l):null,cur=songs.get(Q[qi]),cid=cur&&collOf(cur.id),cl=cid&&lists.find(x=>x.id==cid),ct=cl?gtResolve(cl):null;
+ gtApply($('#content'),pt);
+ const b=document.body,v=pt?gtVars(pt):'';if(b._gt!==v){b._gt=v;b.classList.toggle('gt-page',!!pt);if(v)b.setAttribute('style',v);else b.removeAttribute('style')}
+ for(const s of['#npbar','#rp','#np'])gtApply($(s),ct)}
+const _paint=paint;paint=function(){_paint();gtRefresh()};
+function themeEditor(l){const t=l.theme||{},m=t.mode||'auto',a=GTC[l.id],S0=a?Math.max(.2,Math.min(.6,a.s)):.3,
+ dv=a?{acc:hslHex(a.h,Math.min(.55,S0+.05),.74),bg:hslHex(a.h,S0*.5,.065),card:hslHex(a.h,S0*.48,.11)}:{acc:'#B9D1A8',bg:'#081A12',card:'#112B20'},acc=t.acc||dv.acc,bg=t.bg||dv.bg,cd=t.card||dv.card;
+ return`<div class="profile-editor gt-ed"><h3>Visual theme</h3><label for="gtMode">Colours for this game</label><select id="gtMode"><option value="auto" ${m=='auto'?'selected':''}>Automatic from artwork</option><option value="custom" ${m=='custom'?'selected':''}>Custom colours</option><option value="off" ${m=='off'?'selected':''}>Standard (no game theme)</option></select><div id="gtCustom" ${m=='custom'?'':'hidden'}><div class="gt-pick"><label>Accent<input id="gtAcc" type="color" value="${esc(acc)}"></label><label>Background<input id="gtBg" type="color" value="${esc(bg)}"></label><label>Cards<input id="gtCard" type="color" value="${esc(cd)}"></label></div><div id="gtPrev" class="gt-prev" style="background:${esc(bg)}"><span class="gt-c" style="background:${esc(cd)}"><b style="background:${esc(acc)}"></b><i style="color:${esc(acc)}">Aa</i></span></div><small>These colours are used in dark mode. Light mode uses a matching light palette built from your accent.</small></div></div>`}
+function gtSave(l){const m=$('#gtMode');if(!m||l.type!='collection')return;if(m.value=='custom')l.theme={mode:'custom',acc:$('#gtAcc').value,bg:$('#gtBg').value,card:$('#gtCard').value};else if(m.value=='off')l.theme={mode:'off'};else delete l.theme}
+const gtSettingsHtml=()=>`<p class="mut">The interface picks up colours from each game's artwork on its collection page, and on the player while its songs play. Open a collection's settings to choose custom colours for it.</p><label class="pk"><input type="checkbox" id="gtOn" ${gtEnabled()?'checked':''}>Use per-game themes</label>`;
+for(const ev of['input','change'])document.addEventListener(ev,e=>{const t=e.target;
+ if(t.id=='gtMode'){const c=$('#gtCustom');if(c)c.hidden=t.value!='custom'}
+ else if(['gtAcc','gtBg','gtCard'].includes(t.id)){const p=$('#gtPrev');if(p){p.style.background=$('#gtBg').value;const c=p.firstElementChild;c.style.background=$('#gtCard').value;c.firstElementChild.style.background=$('#gtAcc').value;c.lastElementChild.style.color=$('#gtAcc').value}}});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset&&t.dataset.dph!==undefined){const st=dpHours();st[+t.dataset.dph]=+t.value;try{localStorage.setItem('dpHours',JSON.stringify(st))}catch{}DPC=null;dpLastKey=dpPeriod().key;render();toast('Hours saved')}
+ else if(t.id=='gtOn'){try{localStorage.setItem('gt',t.checked?'1':'0')}catch{}gtRefresh()}});
+setTimeout(()=>{colls().forEach(c=>gtAuto(c));gtRefresh()},5000);   /* work out each game's palette in the background so themes are ready before you need them */
 </script></body></html>
